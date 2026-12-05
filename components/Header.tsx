@@ -3,7 +3,20 @@ import { Logo } from "./Logo";
 import { href, type Locale, type PageKey } from "@/lib/i18n";
 import type { Dict } from "@/content";
 
-const NAV: PageKey[] = ["how", "buy", "about"];
+type NavItem = { key: string; label: string; to: string; active: boolean };
+
+function navItems(locale: Locale, page: PageKey, t: Dict): NavItem[] {
+  const pages: PageKey[] = ["home", "how", "buy", "about"];
+  return [
+    ...pages.map((k) => ({
+      key: k,
+      label: k === "home" ? t.nav.homeLink : t.nav[k as "how" | "buy" | "about"],
+      to: href(locale, k),
+      active: k === page,
+    })),
+    { key: "faq", label: t.nav.faq, to: `${href(locale, "home")}#faq`, active: false },
+  ];
+}
 
 function LangSwitch({ locale, page, label }: { locale: Locale; page: PageKey; label: string }) {
   const items: { l: Locale; name: string }[] = [
@@ -30,7 +43,6 @@ function LangSwitch({ locale, page, label }: { locale: Locale; page: PageKey; la
             lang={l}
             title={name}
             aria-label={`${l.toUpperCase()} – ${name}`}
-            prefetch={false}
             className="t-label grid h-8 min-w-10 place-items-center rounded-full px-2.5 text-mist transition-colors hover:text-kalk focus-visible:outline-2 focus-visible:outline-licht"
           >
             {l.toUpperCase()}
@@ -42,6 +54,7 @@ function LangSwitch({ locale, page, label }: { locale: Locale; page: PageKey; la
 }
 
 export function Header({ locale, page, t }: { locale: Locale; page: PageKey; t: Dict }) {
+  const items = navItems(locale, page, t);
   return (
     <header className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4">
       <a
@@ -51,28 +64,30 @@ export function Header({ locale, page, t }: { locale: Locale; page: PageKey; t: 
         {t.nav.skip}
       </a>
       <div className="wrap">
-        <div className="flex h-16 items-center justify-between gap-4 rounded-2xl border border-kade/80 bg-nacht/80 pl-4 pr-2 backdrop-blur-md sm:pl-5 lg:h-[4.5rem]">
+        <div className="hdr-bar flex h-16 items-center justify-between gap-4 rounded-2xl border border-kade/80 bg-nacht/80 pl-4 pr-2 backdrop-blur-md sm:pl-5 lg:h-[4.5rem]">
           <Link href={href(locale, "home")} aria-label={t.nav.home} className="shrink-0 text-kalk">
             <Logo className="h-[1.375rem] w-auto sm:h-6" />
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-            {NAV.map((k) => {
-              const active = k === page;
-              return (
-                <Link
-                  key={k}
-                  href={href(locale, k)}
-                  aria-current={active ? "page" : undefined}
-                  className={`relative rounded-full px-4 py-2.5 text-[0.9375rem] font-medium transition-colors hover:text-kalk ${
-                    active ? "text-kalk" : "text-mist"
+            {items.map((it) => (
+              <Link
+                key={it.key}
+                href={it.to}
+                aria-current={it.active ? "page" : undefined}
+                className={`group/nav relative rounded-full px-3 py-2.5 text-[0.9375rem] font-medium transition-colors hover:text-kalk xl:px-4 ${
+                  it.active ? "text-kalk" : "text-mist"
+                }`}
+              >
+                {it.label}
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-3 -bottom-0.5 h-0.5 origin-left bg-licht transition-transform duration-300 xl:inset-x-4 ${
+                    it.active ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100"
                   }`}
-                >
-                  {t.nav[k]}
-                  {active && <span className="absolute inset-x-4 -bottom-0.5 h-0.5 bg-licht" aria-hidden="true" />}
-                </Link>
-              );
-            })}
+                />
+              </Link>
+            ))}
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
@@ -90,17 +105,17 @@ export function Header({ locale, page, t }: { locale: Locale; page: PageKey; t: 
                   <path className="hidden group-open:block" d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.8" />
                 </svg>
               </summary>
-              <div className="absolute right-0 top-[calc(100%+0.75rem)] w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-kade bg-getij p-3 shadow-2xl shadow-black/40">
+              <div className="menu-panel absolute right-0 top-[calc(100%+0.75rem)] w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-kade bg-getij p-3 shadow-2xl shadow-black/40">
                 <ul className="grid">
-                  {NAV.map((k) => (
-                    <li key={k}>
+                  {items.map((it) => (
+                    <li key={it.key}>
                       <Link
-                        href={href(locale, k)}
-                        aria-current={k === page ? "page" : undefined}
-                        className="flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-medium hover:bg-kade/60 aria-[current=page]:text-licht"
+                        href={it.to}
+                        aria-current={it.active ? "page" : undefined}
+                        className="flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-medium transition-colors hover:bg-kade/60 aria-[current=page]:text-licht"
                       >
-                        {t.nav[k]}
-                        <span aria-hidden="true" className="text-mist">→</span>
+                        {it.label}
+                        <span aria-hidden="true" className="arr text-mist">→</span>
                       </Link>
                     </li>
                   ))}

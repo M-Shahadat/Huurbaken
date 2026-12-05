@@ -39,6 +39,8 @@ export const nl: Dict = {
     skip: "Naar de inhoud",
     language: "Taal",
     home: "Huurbaken home",
+    homeLink: "Home",
+    faq: "FAQ",
   },
 
   trust: ["Schriftelijk bod binnen 48 uur", "Uw huurders blijven", "Geen makelaarskosten", "Geen financieringsvoorbehoud"],

@@ -2,7 +2,8 @@ import { getDict } from "@/content";
 import type { Locale } from "@/lib/i18n";
 import { CanalScene, TypeArt } from "../Canal";
 import { OfferForm } from "../OfferForm";
-import { Beacon, Check, CtaBand, Faq, TextLink, TrustList } from "../Blocks";
+import { Beacon, Check, Cross, CtaBand, Faq, TextLink, TrustList } from "../Blocks";
+import { LogoMark } from "../Logo";
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = getDict(locale);
@@ -17,15 +18,15 @@ export function HomePage({ locale }: { locale: Locale }) {
             <Beacon />
             {h.label}
           </p>
-          <h1 id="hero-title" className="t-display t-xl mt-6 max-w-[18ch]">
+          <h1 id="hero-title" className="enter-h t-display t-xl mt-6 max-w-[18ch]">
             {h.title} <span className="text-licht">{h.titleAccent}</span>
           </h1>
           <div className="mt-8 grid items-start gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,29rem)] lg:gap-16">
             <div>
-              <p className="t-lede max-w-[46ch] text-mist">{h.sub}</p>
-              <TrustList items={t.trust} className="mt-8 max-w-xl" />
+              <p className="enter t-lede max-w-[46ch] text-mist" style={{ "--delay": "80ms" } as React.CSSProperties}>{h.sub}</p>
+              <TrustList items={t.trust} className="enter mt-10" />
             </div>
-            <div className="relative z-10 lg:mb-[-9rem]">
+            <div className="enter relative z-10 lg:mb-[-9rem]" style={{ "--delay": "160ms" } as React.CSSProperties}>
               <OfferForm t={t} locale={locale} variant="compact" idPrefix="hero" />
             </div>
           </div>
@@ -35,43 +36,63 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       {/* The law + comparison */}
       <section aria-labelledby="law-title" className="on-light bg-kalk text-nacht">
-        <div className="wrap section">
-          <p className="t-label flex items-center gap-3 text-baksteen">
-            <Beacon />
-            {h.law.label}
-          </p>
-          <h2 id="law-title" className="t-display t-xl mt-5">
-            {h.law.title}
-          </h2>
-          <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
+        <div className="wrap pb-[calc(var(--section)+1rem)] pt-[var(--section)]">
+          <div className="reveal">
+            <p className="t-label flex items-center gap-3 text-baksteen">
+              <Beacon />
+              {h.law.label}
+            </p>
+            <h2 id="law-title" className="t-display t-xl mt-5">
+              {h.law.title}
+            </h2>
+          </div>
+          <div className="reveal mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-20">
             <p className="t-lede max-w-[58ch]">{h.law.body}</p>
-            <p className="text-xl font-semibold leading-snug lg:border-l-4 lg:border-licht lg:pl-6">{h.law.problem}</p>
+            <p className="t-display self-end text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.05] lg:border-l-4 lg:border-licht lg:pl-7">
+              {h.law.problem}
+            </p>
           </div>
 
-          {/* Desktop/tablet table */}
-          <div className="mt-14 hidden overflow-hidden rounded-[1.25rem] border border-nacht/10 bg-white md:block">
-            <table className="w-full border-collapse text-left">
+          {/* Comparison: tablet and desktop */}
+          <div className="reveal relative mt-20 hidden md:block lg:mt-24">
+            <div aria-hidden="true" className="absolute inset-y-0 left-0 right-[40%] rounded-l-[1.5rem] bg-white ring-1 ring-nacht/10" />
+            <div
+              aria-hidden="true"
+              className="absolute -inset-y-6 right-0 w-[40%] rounded-[1.75rem] bg-nacht shadow-[0_40px_80px_-40px_rgba(10,21,32,0.7)]"
+            />
+            <table className="relative w-full table-fixed border-collapse text-left">
+              <colgroup>
+                <col className="w-[24%]" />
+                <col className="w-[36%]" />
+                <col className="w-[40%]" />
+              </colgroup>
               <thead>
                 <tr>
-                  <th scope="col" className="w-[22%] p-5">
-                    <span className="sr-only">{h.law.cols[0] || "—"}</span>
+                  <td className="px-8 pb-6 pt-8" />
+                  <th scope="col" className="px-8 pb-6 pt-8 text-left align-bottom">
+                    <span className="t-display block text-[clamp(1.25rem,1.8vw,1.625rem)] leading-none text-steen">{h.law.cols[1]}</span>
                   </th>
-                  <th scope="col" className="t-label w-[36%] p-5 text-steen">
-                    {h.law.cols[1]}
-                  </th>
-                  <th scope="col" className="t-label w-[42%] bg-nacht p-5 text-licht">
-                    {h.law.cols[2]}
+                  <th scope="col" className="px-9 pb-6 pt-8 text-left align-bottom">
+                    <span className="flex items-center gap-3">
+                      <LogoMark className="h-7 w-auto text-kalk" />
+                      <span className="t-display block text-[clamp(1.25rem,1.8vw,1.625rem)] leading-none text-kalk">{h.law.cols[2]}</span>
+                    </span>
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {h.law.rows.map(([label, usual, us]) => (
-                  <tr key={label} className="border-t border-nacht/10">
-                    <th scope="row" className="p-5 align-top font-semibold">
+                  <tr key={label}>
+                    <th scope="row" className="border-t border-nacht/10 px-8 py-7 text-left align-top text-[1.0625rem] font-semibold">
                       {label}
                     </th>
-                    <td className="p-5 align-top text-steen">{usual}</td>
-                    <td className="border-t border-kade bg-nacht p-5 align-top text-kalk">
+                    <td className="border-t border-nacht/10 px-8 py-7 align-top text-steen">
+                      <span className="flex gap-3">
+                        <Cross className="mt-1 shrink-0 text-steen/70" />
+                        {usual}
+                      </span>
+                    </td>
+                    <td className="border-t border-kade px-9 py-7 align-top text-[1.0625rem] text-kalk">
                       <span className="flex gap-3">
                         <Check className="mt-1 shrink-0 text-licht" />
                         {us}
@@ -83,18 +104,24 @@ export function HomePage({ locale }: { locale: Locale }) {
             </table>
           </div>
 
-          {/* Phone: one card per row */}
-          <ul className="mt-10 grid gap-3 md:hidden">
+          {/* Comparison: phone, one card per row */}
+          <ul className="mt-14 grid gap-4 md:hidden">
             {h.law.rows.map(([label, usual, us]) => (
-              <li key={label} className="overflow-hidden rounded-2xl border border-nacht/10 bg-white">
-                <p className="px-5 pt-4 font-semibold">{label}</p>
-                <p className="px-5 pb-4 pt-1 text-steen">
-                  <span className="t-label block text-[0.6875rem]">{h.law.cols[1]}</span>
-                  {usual}
+              <li key={label} className="reveal overflow-hidden rounded-2xl bg-white ring-1 ring-nacht/10">
+                <p className="t-display px-5 pt-5 text-xl">{label}</p>
+                <p className="flex gap-3 px-5 pb-5 pt-3 text-steen">
+                  <Cross className="mt-1 shrink-0 text-steen/70" />
+                  <span>
+                    <span className="block text-sm font-semibold text-nacht/70">{h.law.cols[1]}</span>
+                    {usual}
+                  </span>
                 </p>
-                <p className="bg-nacht px-5 py-4 text-kalk">
-                  <span className="t-label block text-[0.6875rem] text-licht">{h.law.cols[2]}</span>
-                  {us}
+                <p className="flex gap-3 bg-nacht px-5 py-5 text-kalk">
+                  <Check className="mt-1 shrink-0 text-licht" />
+                  <span>
+                    <span className="block text-sm font-semibold text-licht">{h.law.cols[2]}</span>
+                    {us}
+                  </span>
                 </p>
               </li>
             ))}
@@ -109,7 +136,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {h.numbers.map((n, i) => (
               <div
                 key={n.label}
-                className={`flex flex-col-reverse justify-end gap-3 border-kade py-10 sm:py-14 ${i % 2 === 1 ? "border-l pl-5 sm:pl-8" : "pr-5"} ${
+                className={`reveal flex flex-col-reverse justify-end gap-3 border-kade py-10 sm:py-14 ${i % 2 === 1 ? "border-l pl-5 sm:pl-8" : "pr-5"} ${
                   i > 1 ? "border-t lg:border-t-0" : ""
                 } ${i >= 1 ? "lg:border-l lg:pl-8" : ""}`}
               >
@@ -127,7 +154,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       {/* Steps */}
       <section aria-labelledby="steps-title">
         <div className="wrap section">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="reveal flex flex-wrap items-end justify-between gap-6">
             <h2 id="steps-title" className="t-display t-l max-w-[18ch]">
               {h.steps.title}
             </h2>
@@ -137,7 +164,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
           <ol className="mt-14 grid gap-5 lg:grid-cols-3">
             {h.steps.items.map((s, i) => (
-              <li key={s.title} className="relative rounded-[1.25rem] border border-kade bg-getij p-7 sm:p-8">
+              <li key={s.title} className="reveal lift relative rounded-[1.25rem] border border-kade bg-getij p-7 hover:border-mist/40 sm:p-8">
                 <span className="t-display grid size-14 place-items-center bg-licht text-[2rem] text-nacht">{i + 1}</span>
                 <h3 className="t-display t-m mt-8">{s.title}</h3>
                 <p className="mt-3 text-mist">{s.body}</p>
@@ -150,7 +177,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       {/* What we buy */}
       <section aria-labelledby="buy-title" className="on-light bg-kalk text-nacht">
         <div className="wrap section grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-          <div>
+          <div className="reveal">
             <h2 id="buy-title" className="t-display t-l">
               {h.buy.title}
             </h2>
@@ -165,7 +192,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {t.buy.types.slice(0, 6).map((ty, i) => (
               <li
                 key={ty.key}
-                className={`overflow-hidden rounded-2xl bg-nacht text-kalk ${i > 3 ? "hidden sm:block" : ""}`}
+                className={`reveal lift overflow-hidden rounded-2xl bg-nacht text-kalk ${i > 3 ? "hidden sm:block" : ""}`}
               >
                 <TypeArt type={ty.key} className="block h-auto w-full px-3 pt-5" />
                 <p className="px-4 pb-4 pt-3 text-[0.9375rem] font-semibold leading-snug">{ty.title}</p>
@@ -178,13 +205,13 @@ export function HomePage({ locale }: { locale: Locale }) {
       {/* Quotes */}
       <section aria-labelledby="quotes-title">
         <div className="wrap section">
-          <h2 id="quotes-title" className="t-display t-l max-w-[22ch]">
+          <h2 id="quotes-title" className="reveal t-display t-l max-w-[22ch]">
             {h.quotes.title}
           </h2>
           <ul className="mt-14 grid gap-5 lg:grid-cols-3">
             {h.quotes.items.map((q) => (
-              <li key={q.name}>
-                <figure className="flex h-full flex-col rounded-[1.25rem] border border-kade bg-getij p-7 sm:p-8">
+              <li key={q.name} className="reveal">
+                <figure className="lift flex h-full flex-col rounded-[1.25rem] border border-kade bg-getij p-7 hover:border-mist/40 sm:p-8">
                   <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true" className="text-licht">
                     <path d="M0 26V14L6 0h6L8 12h6v14zm20 0V14L26 0h6l-4 12h6v14z" fill="currentColor" />
                   </svg>
@@ -201,9 +228,9 @@ export function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* FAQ */}
-      <section aria-label={t.faqTitle} className="on-light bg-kalk text-nacht">
+      <section id="faq" aria-label={t.faqTitle} className="on-light scroll-mt-24 bg-kalk text-nacht">
         <div className="wrap section">
-          <Faq title={t.faqTitle} items={h.faq} light />
+          <Faq title={t.faqTitle} items={[...h.faq, ...t.how.faq]} light />
         </div>
       </section>
 

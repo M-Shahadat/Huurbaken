@@ -20,10 +20,15 @@ export function Footer({ locale, t }: { locale: Locale; t: Dict }) {
             {PAGES.map((p) => (
               <li key={p}>
                 <Link href={href(locale, p)} className="inline-flex min-h-10 items-center text-kalk/90 transition-colors hover:text-licht">
-                  {p === "home" ? "Home" : t.nav[p]}
+                  {p === "home" ? t.nav.homeLink : t.nav[p]}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href={`${href(locale, "home")}#faq`} className="inline-flex min-h-10 items-center text-kalk/90 transition-colors hover:text-licht">
+                {t.nav.faq}
+              </Link>
+            </li>
           </ul>
         </div>
         <div>

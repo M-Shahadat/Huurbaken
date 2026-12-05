@@ -17,7 +17,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
             {p.facts.map((f, i) => (
               <div
                 key={f.label}
-                className={`flex flex-col-reverse justify-end gap-3 border-kade py-10 sm:py-12 ${i % 2 === 1 ? "border-l pl-5 sm:pl-8" : "pr-5"} ${
+                className={`reveal flex flex-col-reverse justify-end gap-3 border-kade py-10 sm:py-12 ${i % 2 === 1 ? "border-l pl-5 sm:pl-8" : "pr-5"} ${
                   i > 1 ? "border-t lg:border-t-0" : ""
                 } ${i >= 1 ? "lg:border-l lg:pl-8" : ""}`}
               >
@@ -31,10 +31,10 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
       <section aria-labelledby="name-title" className="on-light bg-kalk text-nacht">
         <div className="wrap section grid items-center gap-12 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-          <div className="grid aspect-square max-w-[26rem] place-items-center rounded-[1.25rem] bg-nacht p-[18%] text-kalk">
+          <div className="reveal grid aspect-square max-w-[26rem] place-items-center rounded-[1.25rem] bg-nacht p-[18%] text-kalk">
             <LogoMark className="h-auto w-full" />
           </div>
-          <div>
+          <div className="reveal">
             <h2 id="name-title" className="t-display t-l">
               {p.name.title}
             </h2>
@@ -45,12 +45,12 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
       <section aria-labelledby="values-title">
         <div className="wrap section">
-          <h2 id="values-title" className="t-display t-l">
+          <h2 id="values-title" className="reveal t-display t-l">
             {p.values.title}
           </h2>
           <ul className="mt-14 grid gap-5 md:grid-cols-3">
             {p.values.items.map((v) => (
-              <li key={v.title} className="rounded-[1.25rem] border border-kade bg-getij p-7 sm:p-8">
+              <li key={v.title} className="reveal lift rounded-[1.25rem] border border-kade bg-getij p-7 hover:border-mist/40 sm:p-8">
                 <span aria-hidden="true" className="block h-2 w-10 bg-licht" />
                 <h3 className="t-display t-m mt-6">{v.title}</h3>
                 <p className="mt-3 text-mist">{v.body}</p>
@@ -62,12 +62,12 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
       <section aria-labelledby="team-title" className="on-light bg-kalk text-nacht">
         <div className="wrap section">
-          <h2 id="team-title" className="t-display t-l">
+          <h2 id="team-title" className="reveal t-display t-l">
             {p.team.title}
           </h2>
           <ul className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {p.team.items.map((m) => (
-              <li key={m.name} className="overflow-hidden rounded-[1.25rem] bg-white ring-1 ring-nacht/10">
+              <li key={m.name} className="reveal lift overflow-hidden rounded-[1.25rem] bg-white ring-1 ring-nacht/10">
                 <div className="relative grid aspect-[4/3] place-items-center bg-nacht">
                   <span className="t-display text-[clamp(2.5rem,5vw,3.5rem)] text-kalk">{m.initials}</span>
                   <span aria-hidden="true" className="absolute bottom-0 left-1/2 h-2 w-12 -translate-x-1/2 bg-licht" />

@@ -16,7 +16,7 @@ export function OfferPage({ locale }: { locale: Locale }) {
               <Beacon />
               {p.label}
             </p>
-            <h1 id="page-title" className="t-display mt-6 text-[clamp(2.5rem,4.6vw,4.25rem)]">
+            <h1 id="page-title" className="enter-h t-display mt-6 text-[clamp(2.5rem,4.6vw,4.25rem)]">
               {p.title}
             </h1>
             <p className="t-lede mt-6 max-w-[44ch] text-mist">{p.sub}</p>
@@ -26,7 +26,9 @@ export function OfferPage({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <OfferForm t={t} locale={locale} variant="full" idPrefix="offer" />
+          <div className="enter" style={{ "--delay": "120ms" } as React.CSSProperties}>
+            <OfferForm t={t} locale={locale} variant="full" idPrefix="offer" />
+          </div>
 
           <div className="lg:hidden">
             <NextSteps t={t} />

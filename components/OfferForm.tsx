@@ -69,6 +69,7 @@ export function OfferForm({
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const movedStep = useRef(false);
+  const movedBack = useRef(false);
 
   const twoStep = variant === "compact";
   const required: Field[] = twoStep ? (step === 1 ? ADDRESS : CONTACT) : [...ADDRESS, ...CONTACT];
@@ -147,7 +148,7 @@ export function OfferForm({
   if (status === "success") {
     const first = values.name.trim().split(/\s+/)[0] || "";
     return (
-      <div ref={successRef} tabIndex={-1} role="status" className={`${card} outline-none`}>
+      <div ref={successRef} tabIndex={-1} role="status" className={`${card} enter outline-none`}>
         <div className="grid size-12 place-items-center rounded-full bg-groen text-nacht">
           <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
             <path d="M5 11.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -246,9 +247,11 @@ export function OfferForm({
 
       {twoStep ? (
         step === 1 ? (
-          addressFields
+          <div key="s1" className={movedBack.current ? "enter" : undefined}>
+            {addressFields}
+          </div>
         ) : (
-          <div className="grid gap-4">
+          <div key="s2" className="enter grid gap-4">
             <p className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-nacht/60 px-4 py-3 text-sm">
               <span className="font-semibold">
                 {formatPostcode(values.postcode)} · {values.houseNumber}
@@ -258,6 +261,7 @@ export function OfferForm({
                 className="link text-mist hover:text-kalk"
                 onClick={() => {
                   movedStep.current = true;
+                  movedBack.current = true;
                   setStep(1);
                 }}
               >

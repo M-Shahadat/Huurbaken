@@ -64,7 +64,21 @@ function gablePath(g: Gable, x: number, top: number, w: number, gh: number, base
   }
 }
 
-export function House({ spec, x, base, keyPrefix }: { spec: HouseSpec; x: number; base: number; keyPrefix: string }) {
+export function House({
+  spec,
+  x,
+  base,
+  keyPrefix,
+  animate = false,
+  glow = false,
+}: {
+  spec: HouseSpec;
+  x: number;
+  base: number;
+  keyPrefix: string;
+  animate?: boolean;
+  glow?: boolean;
+}) {
   const { w, h, gable, tone = 0, lit = [], blink = [], signal, shop, scaffold } = spec;
   const top = base - h;
   const gh = gable === "cornice" ? 0 : Math.min(h * 0.32, w * 0.75);
@@ -86,15 +100,40 @@ export function House({ spec, x, base, keyPrefix }: { spec: HouseSpec; x: number
       const wx = x + colW * c + (colW - ww) / 2;
       const isLit = lit.includes(idx);
       const isBlink = blink.includes(idx);
+      const seed = Math.round(idx * 37 + x * 1.3);
+      const v = (min: number, span: number) => `${(min + (seed % (span * 10)) / 10).toFixed(1)}s`;
+      if (isLit && glow) {
+        els.push(
+          <rect
+            key={`${keyPrefix}h${idx}`}
+            className={animate ? "win-glow" : undefined}
+            style={animate ? ({ "--d": v(5, 5), "--dl": `-${v(0, 6)}` } as React.CSSProperties) : undefined}
+            x={wx - ww * 0.9}
+            y={fy - wh * 0.7}
+            width={ww * 2.8}
+            height={wh * 2.4}
+            fill="url(#cs-wglow)"
+          />,
+        );
+      }
       els.push(
-        <rect key={`${keyPrefix}w${idx}`} x={wx} y={fy} width={ww} height={wh} fill={isLit ? WIN_LIT : WIN_DIM} />,
+        <rect
+          key={`${keyPrefix}w${idx}`}
+          className={isLit && animate ? "win-lit" : undefined}
+          style={isLit && animate ? ({ "--d": v(5, 6), "--dl": `-${v(0, 7)}` } as React.CSSProperties) : undefined}
+          x={wx}
+          y={fy}
+          width={ww}
+          height={wh}
+          fill={isLit ? WIN_LIT : WIN_DIM}
+        />,
       );
-      if (isBlink) {
+      if (isBlink && animate) {
         els.push(
           <rect
             key={`${keyPrefix}b${idx}`}
-            className="win-blink"
-            style={{ animationDelay: `${(idx * 1.7 + x / 90) % 9}s` }}
+            className="win-toggle"
+            style={{ "--d": v(11, 14), "--dl": `-${v(0, 20)}` } as React.CSSProperties}
             x={wx}
             y={fy}
             width={ww}
@@ -175,7 +214,7 @@ function street(seed: number, width: number, opts: { minH: number; maxH: number;
     for (let k = 0; k < 16; k++) {
       const r = rand();
       if (r < 0.14) lit.push(k);
-      else if (r < 0.19) blink.push(k);
+      else if (r < 0.22) blink.push(k);
     }
     const signal = opts.signalEvery ? i % opts.signalEvery === 2 : false;
     out.push({ spec: { w, h, gable, tone: Math.floor(rand() * 5), lit, blink, signal }, x });
@@ -216,6 +255,10 @@ export function CanalScene({ className = "" }: { className?: string }) {
         <mask id="cs-mask">
           <rect x="0" y={base} width={W} height={H - base} fill="url(#cs-fade)" />
         </mask>
+        <radialGradient id="cs-wglow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#ffb27a" stopOpacity="0.38" />
+          <stop offset="1" stopColor="#ffb27a" stopOpacity="0" />
+        </radialGradient>
         <radialGradient id="cs-glow" cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stopColor="#ff8a3d" stopOpacity="0.22" />
           <stop offset="1" stopColor="#ff8a3d" stopOpacity="0" />
@@ -227,11 +270,19 @@ export function CanalScene({ className = "" }: { className?: string }) {
       {houses
         .filter((h) => h.spec.signal)
         .map((h, i) => (
-          <circle key={`gl${i}`} cx={h.x + h.spec.w / 2} cy={base - h.spec.h + 30} r={70} fill="url(#cs-glow)" />
+          <circle
+            key={`gl${i}`}
+            className="beacon-glow"
+            style={{ "--dl": `-${i * 1.3}s` } as React.CSSProperties}
+            cx={h.x + h.spec.w / 2}
+            cy={base - h.spec.h + 30}
+            r={80}
+            fill="url(#cs-glow)"
+          />
         ))}
       <g id="cs-row">
         {houses.map((h, i) => (
-          <House key={`h${i}`} spec={h.spec} x={h.x} base={base} keyPrefix={`h${i}`} />
+          <House key={`h${i}`} spec={h.spec} x={h.x} base={base} keyPrefix={`h${i}`} animate glow />
         ))}
       </g>
       <rect x="0" y={base} width={W} height={H - base} fill="url(#cs-water)" />
@@ -293,7 +344,64 @@ const TYPE_ART: Record<string, HouseSpec[]> = {
   ],
 };
 
+/** Dutch terraced family homes (rijtjeshuizen): pitched roof, dormers, front gardens. */
+function TerraceArt({ className = "" }: { className?: string }) {
+  const base = 196;
+  const w = 70;
+  const n = 3;
+  const x0 = 25;
+  const eave = 100;
+  const ridge = 50;
+  const houses = Array.from({ length: n }, (_, i) => x0 + i * w);
+  const roofTiles = Array.from({ length: 7 }, (_, i) => eave - 6 - i * 7);
+  return (
+    <svg className={className} viewBox="0 0 260 200" aria-hidden="true" focusable="false">
+      {/* chimney */}
+      <rect x={x0 + 2 * w - 22} y={ridge - 14} width={11} height={24} fill="#0f1f31" />
+      <rect x={x0 + 2 * w - 24} y={ridge - 17} width={15} height={4} fill="#0b1826" />
+      {/* roof */}
+      <path d={`M${x0 - 6} ${eave}L${x0 + 22} ${ridge}H${x0 + n * w - 22}L${x0 + n * w + 6} ${eave}Z`} fill="#0f1f31" />
+      {roofTiles.map((y, i) => {
+        const t = (eave - y) / (eave - ridge);
+        const l = x0 - 6 + 28 * t;
+        const r = x0 + n * w + 6 - 28 * t;
+        return <rect key={i} x={l} y={y} width={r - l} height={1} fill="#ffffff" opacity={0.05} />;
+      })}
+      {houses.map((hx, i) => {
+        const mid = i === 1;
+        const lit = mid ? "#ffc08f" : "#0b1826";
+        return (
+          <g key={i}>
+            {/* dormer */}
+            <rect x={hx + 19} y={eave - 34} width={32} height={26} fill={TONES[(i + 1) % 5]} />
+            <rect x={hx + 17} y={eave - 38} width={36} height={5} fill="#0b1826" />
+            <rect x={hx + 27} y={eave - 28} width={16} height={14} fill={mid ? SIGNAL : "#0b1826"} />
+            {/* facade */}
+            <rect x={hx} y={eave} width={w} height={base - eave} fill={TONES[i === 1 ? 3 : i === 0 ? 2 : 4]} />
+            <rect x={hx} y={eave} width={w} height={3} fill="#000" opacity={0.25} />
+            {/* upper windows */}
+            <rect x={hx + 9} y={eave + 16} width={22} height={24} fill={lit} />
+            <rect x={hx + 39} y={eave + 16} width={22} height={24} fill="#0b1826" />
+            <rect x={hx + 9} y={eave + 27} width={22} height={1.4} fill={TONES[i === 1 ? 3 : i === 0 ? 2 : 4]} />
+            <rect x={hx + 39} y={eave + 27} width={22} height={1.4} fill={TONES[i === 1 ? 3 : i === 0 ? 2 : 4]} />
+            {/* ground floor: door + wide window */}
+            <rect x={hx + 8} y={base - 42} width={16} height={42} fill="#0b1826" />
+            <rect x={hx + 6} y={base - 46} width={20} height={3} fill="#000" opacity={0.3} />
+            <rect x={hx + 31} y={base - 44} width={32} height={28} fill={mid ? lit : "#0b1826"} />
+            {/* party wall */}
+            {i > 0 && <rect x={hx - 1} y={eave} width={2} height={base - eave} fill="#0a1520" opacity={0.7} />}
+            {/* hedge */}
+            <rect x={hx + 30} y={base - 9} width={36} height={9} rx={4} fill="#1e3550" />
+          </g>
+        );
+      })}
+      <rect x="0" y={base} width={260} height={4} fill="#22384f" />
+    </svg>
+  );
+}
+
 export function TypeArt({ type, className = "" }: { type: string; className?: string }) {
+  if (type === "house") return <TerraceArt className={className} />;
   const specs = TYPE_ART[type] ?? TYPE_ART.house;
   const gap = 3;
   const total = specs.reduce((s, h) => s + h.w, 0) + gap * (specs.length - 1);

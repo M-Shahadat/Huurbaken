@@ -54,10 +54,10 @@ Contrast: Kalk on Nacht 16.3:1 · Nacht on Bakenlicht 7.9:1 · Mist on Nacht 9.1
 
 ## Fonts (`/fonts`)
 
-The two font files are in `fonts/` (79 KB together), optimised for the website. Licences are in `fonts/license/`. Details in `fonts/FONTS.md`.
+The two font files are in `fonts/` (64 KB together), optimised for the website. Licences are in `fonts/license/`. Details in `fonts/FONTS.md`.
 
 - **Display:** Archivo, width 75%, weight 800, uppercase.
-- **Labels:** Archivo, width 125%, weight 600, uppercase, +0.14em tracking.
+- **Labels:** Archivo, width 100%, weight 700, uppercase, +0.08em tracking.
 - **Body / UI:** Instrument Sans 400 / 500 / 600.
 
 Type scale: Display XL `clamp(48px, 8vw, 112px)` · Display L `clamp(34px, 5vw, 64px)` · Display M `24–28px` · Body `17px / 1.6` · Small `14px` · Label `12px`.

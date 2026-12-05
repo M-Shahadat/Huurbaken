@@ -37,6 +37,8 @@ export const en = {
     skip: "Skip to content",
     language: "Language",
     home: "Huurbaken home",
+    homeLink: "Home",
+    faq: "FAQ",
   },
 
   trust: ["Written offer within 48 hours", "Your tenants stay", "No agent fees", "No financing condition"],

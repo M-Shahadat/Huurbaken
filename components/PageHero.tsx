@@ -26,14 +26,14 @@ export function PageHero({
           <Beacon />
           {label}
         </p>
-        <h1 id="page-title" className="t-display mt-6 max-w-[16ch] text-[clamp(2.75rem,6.6vw,5.75rem)]">
+        <h1 id="page-title" className="enter-h t-display mt-6 max-w-[16ch] text-[clamp(2.75rem,6.6vw,5.75rem)]">
           {title}
         </h1>
-        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div className="enter mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end" style={{ "--delay": "100ms" } as React.CSSProperties}>
           <p className="t-lede max-w-[52ch] text-mist">{sub}</p>
           <div className="flex flex-wrap items-center gap-3">
             <Link href={href(locale, "offer")} className="btn btn-primary">
-              {t.nav.offer} <span aria-hidden="true">→</span>
+              {t.nav.offer} <span aria-hidden="true" className="arr">→</span>
             </Link>
             <a href={`tel:${t.footer.phoneHref}`} className="btn btn-ghost">
               {t.footer.phone}

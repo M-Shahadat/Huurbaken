@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { archivo, instrument } from "../fonts";
 import { SITE_URL, isLocale, locales } from "@/lib/i18n";
+import { NavProgress } from "@/components/NavProgress";
 
 export const dynamicParams = false;
 
@@ -41,7 +42,10 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
   return (
     <html lang={locale} className={`${archivo.variable} ${instrument.variable}`}>
-      <body>{children}</body>
+      <body>
+        <NavProgress />
+        {children}
+      </body>
     </html>
   );
 }

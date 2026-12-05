@@ -3,7 +3,7 @@
 | Role | Font | Settings |
 |---|---|---|
 | Headlines | Archivo | width 75%, weight 800, uppercase |
-| Small labels | Archivo | width 125%, weight 600, uppercase, letter-spacing 0.14em |
+| Small labels | Archivo | width 100%, weight 700, uppercase, letter-spacing 0.08em |
 | Body text, buttons, forms | Instrument Sans | weight 400, 500 or 600 |
 
 Both fonts are free under the SIL Open Font License. The licence texts are in `license/`. Source: Google Fonts.
@@ -12,7 +12,7 @@ Both fonts are free under the SIL Open Font License. The licence texts are in `l
 
 | File | Size | What's in it |
 |---|---|---|
-| `archivo-variable-latin.woff2` | 51 KB | Weight 600–800, width 75–125% |
+| `archivo-variable-latin.woff2` | 36 KB | Weight 600–800, width 75–100% |
 | `instrument-sans-variable-latin.woff2` | 28 KB | Weight 400–600 |
 | `license/Archivo-License.txt` | | Licence for Archivo |
 | `license/InstrumentSans-License.txt` | | Licence for Instrument Sans |
@@ -37,7 +37,7 @@ export const archivo = localFont({
   weight: "600 800",
   variable: "--font-display",
   display: "swap",
-  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
+  declarations: [{ prop: "font-stretch", value: "75% 100%" }],
 });
 
 export const instrumentSans = localFont({
@@ -50,7 +50,7 @@ export const instrumentSans = localFont({
 
 ```css
 .headline { font-family: var(--font-display); font-stretch: 75%; font-weight: 800; text-transform: uppercase; }
-.label    { font-family: var(--font-display); font-stretch: 125%; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.label    { font-family: var(--font-display); font-stretch: 100%; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 ```
 
 ## In the logo

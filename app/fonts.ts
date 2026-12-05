@@ -7,7 +7,7 @@ export const archivo = localFont({
   variable: "--font-archivo",
   display: "swap",
   preload: true,
-  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
+  declarations: [{ prop: "font-stretch", value: "75% 100%" }],
   fallback: ["Arial Narrow", "Arial", "sans-serif"],
   adjustFontFallback: false,
 });

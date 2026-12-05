@@ -16,7 +16,7 @@ export function HowPage({ locale }: { locale: Locale }) {
             {p.steps.map((s, i) => (
               <li
                 key={s.title}
-                className="grid gap-6 rounded-[1.25rem] bg-white p-6 ring-1 ring-nacht/10 sm:p-8 md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-x-8 lg:grid-cols-[4.5rem_minmax(0,19rem)_minmax(0,1fr)] lg:gap-10"
+                className="reveal grid gap-6 rounded-[1.25rem] bg-white p-6 ring-1 ring-nacht/10 sm:p-8 md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-x-8 lg:grid-cols-[4.5rem_minmax(0,19rem)_minmax(0,1fr)] lg:gap-10"
               >
                 <span className="t-display grid size-16 place-items-center bg-nacht text-[2.25rem] text-kalk">
                   {i + 1}
@@ -34,7 +34,7 @@ export function HowPage({ locale }: { locale: Locale }) {
 
       <section aria-labelledby="needs-title">
         <div className="wrap section grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
+          <div className="reveal">
             <h2 id="needs-title" className="t-display t-l">
               {p.needs.title}
             </h2>
@@ -48,7 +48,7 @@ export function HowPage({ locale }: { locale: Locale }) {
             </ul>
             <p className="mt-6 text-mist">{p.needs.note}</p>
           </div>
-          <div className="rounded-[1.25rem] bg-kalk p-7 text-nacht sm:p-10">
+          <div className="reveal rounded-[1.25rem] bg-kalk p-7 text-nacht sm:p-10">
             <h2 className="t-display text-[clamp(2rem,3.6vw,3.25rem)]">{p.tenants.title}</h2>
             <p className="t-lede mt-6 text-steen">{p.tenants.body}</p>
             <ul className="mt-8 grid grid-cols-2 gap-3">
