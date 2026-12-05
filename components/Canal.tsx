@@ -226,13 +226,13 @@ function street(seed: number, width: number, opts: { minH: number; maxH: number;
 
 /** Hero scene: a night-time canal with houses reflected in the water. */
 export function CanalScene({ className = "" }: { className?: string }) {
-  const W = 1600;
+  const W = 2400;
   const H = 380;
   const base = 296;
   const houses = street(7, W, { minH: 190, maxH: 280, signalEvery: 5 });
   const rand = rng(31);
-  const stars = Array.from({ length: 38 }, () => ({ x: rand() * W, y: rand() * 150, r: rand() * 1.1 + 0.3, o: rand() * 0.5 + 0.2 }));
-  const ripples = Array.from({ length: 26 }, () => ({ x: rand() * W, y: base + 10 + rand() * 70, w: 20 + rand() * 90 }));
+  const stars = Array.from({ length: 56 }, () => ({ x: rand() * W, y: rand() * 150, r: rand() * 1.1 + 0.3, o: rand() * 0.5 + 0.2 }));
+  const ripples = Array.from({ length: 38 }, () => ({ x: rand() * W, y: base + 10 + rand() * 70, w: 20 + rand() * 90 }));
 
   return (
     <svg
@@ -299,7 +299,7 @@ export function CanalScene({ className = "" }: { className?: string }) {
 
 /** A narrow strip of houses used as a section divider. */
 export function SkylineStrip({ seed = 3, className = "" }: { seed?: number; className?: string }) {
-  const W = 1600;
+  const W = 2400;
   const base = 150;
   const houses = street(seed, W, { minH: 90, maxH: 148, signalEvery: 7 });
   return (

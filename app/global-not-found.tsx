@@ -33,7 +33,7 @@ export default function GlobalNotFound() {
               </div>
             </div>
           </div>
-          <CanalScene className="mt-16 block h-[clamp(10rem,22vw,20rem)] w-full" />
+          <CanalScene className="mt-16 block h-[max(11rem,15.84vw)] w-full" />
         </main>
       </body>
     </html>

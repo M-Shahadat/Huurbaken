@@ -50,27 +50,29 @@ const TRUST_ICONS = [
   </g>,
 ];
 
-/** The four promises, as a compact strip of cells. 2×2 in narrow spaces, 4 across when there's room. */
+/** The four promises: icon + text, in two columns (four across when there's a lot of room). */
 export function TrustList({ items, className = "" }: { items: string[]; className?: string }) {
   return (
     <div className={`@container ${className}`}>
-      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-kade bg-kade @3xl:grid-cols-4">
+      <ul className="grid grid-cols-1 gap-x-8 gap-y-4 @xs:grid-cols-2 @4xl:grid-cols-4">
         {items.map((s, i) => (
-          <li key={s} className="flex flex-col gap-3 bg-nacht p-4 @3xl:p-5">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="text-licht"
-            >
-              {TRUST_ICONS[i % TRUST_ICONS.length]}
-            </svg>
+          <li key={s} className="flex items-center gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-getij ring-1 ring-kade">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="text-licht"
+              >
+                {TRUST_ICONS[i % TRUST_ICONS.length]}
+              </svg>
+            </span>
             <span className="text-[0.9375rem] font-medium leading-snug text-kalk/90">{s}</span>
           </li>
         ))}
@@ -121,7 +123,7 @@ export function CtaBand({ t, locale, id = "cta" }: { t: Dict; locale: Locale; id
         </div>
         <OfferForm t={t} locale={locale} variant="compact" idPrefix={id} />
       </div>
-      <SkylineStrip seed={11} className="block h-[clamp(5rem,9vw,9rem)] w-full" />
+      <SkylineStrip seed={11} className="block h-[max(5rem,6.25vw)] w-full" />
     </section>
   );
 }

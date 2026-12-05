@@ -34,7 +34,7 @@ export function OfferPage({ locale }: { locale: Locale }) {
             <NextSteps t={t} />
           </div>
         </div>
-        <SkylineStrip seed={21} className="mt-16 block h-[clamp(5rem,9vw,9rem)] w-full lg:mt-24" />
+        <SkylineStrip seed={21} className="mt-16 block h-[max(5rem,6.25vw)] w-full lg:mt-24" />
       </section>
 
       <section aria-label={t.faqTitle} className="on-light bg-kalk text-nacht">

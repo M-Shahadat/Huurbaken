@@ -23,15 +23,17 @@ export function HomePage({ locale }: { locale: Locale }) {
           </h1>
           <div className="mt-8 grid items-start gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,29rem)] lg:gap-16">
             <div>
-              <p className="enter t-lede max-w-[46ch] text-mist" style={{ "--delay": "80ms" } as React.CSSProperties}>{h.sub}</p>
-              <TrustList items={t.trust} className="enter mt-10" />
+              <p className="enter t-lede max-w-[46ch] text-mist" style={{ "--delay": "80ms" } as React.CSSProperties}>
+                {h.sub}
+              </p>
+              <TrustList items={t.trust} className="enter mt-9 max-w-[36rem]" />
             </div>
             <div className="enter relative z-10 lg:mb-[-9rem]" style={{ "--delay": "160ms" } as React.CSSProperties}>
               <OfferForm t={t} locale={locale} variant="compact" idPrefix="hero" />
             </div>
           </div>
         </div>
-        <CanalScene className="pointer-events-none mt-4 block h-[clamp(12rem,26vw,24rem)] w-full" />
+        <CanalScene className="pointer-events-none mt-6 block h-[max(13rem,15.84vw)] w-full" />
       </section>
 
       {/* The law + comparison */}
