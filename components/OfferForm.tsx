@@ -173,8 +173,7 @@ export function OfferForm({
 
   const input = (name: Field, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}, opt = false) => {
     const err = errors[name];
-    const hint = name === "postcode" ? f.postcodeHint : undefined;
-    const describedBy = [err ? id(`${name}-err`) : "", hint ? id(`${name}-hint`) : ""].filter(Boolean).join(" ") || undefined;
+    const describedBy = err ? id(`${name}-err`) : undefined;
     return (
       <div className="grid content-start gap-2">
         <label htmlFor={id(name)} className="text-sm font-semibold">
@@ -200,10 +199,6 @@ export function OfferForm({
               <path d="M8 4.5v4.2M8 10.8v.7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
             {err}
-          </p>
-        ) : hint ? (
-          <p id={id(`${name}-hint`)} className="text-sm text-mist">
-            {hint}
           </p>
         ) : null}
       </div>

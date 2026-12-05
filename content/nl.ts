@@ -58,7 +58,6 @@ export const nl: Dict = {
     addressTitle: "Waar staat het pand?",
     contactTitle: "Hoe bereiken we u?",
     postcode: "Postcode",
-    postcodeHint: "Bijvoorbeeld 1017 CT",
     houseNumber: "Huisnummer",
     addition: "Toevoeging",
     optional: "optioneel",

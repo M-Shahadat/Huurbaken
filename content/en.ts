@@ -56,7 +56,6 @@ export const en = {
     addressTitle: "Where is the property?",
     contactTitle: "How can we reach you?",
     postcode: "Postcode",
-    postcodeHint: "For example 1017 CT",
     houseNumber: "House number",
     addition: "Addition",
     optional: "optional",

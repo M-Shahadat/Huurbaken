@@ -16,7 +16,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <div className="wrap">
           {/* From 1280px wide this block is exactly as wide as the headline's longest line.
               The content below doesn't add to that width (contain: inline-size), it fills it. */}
-          <div className="xl:w-fit xl:max-w-full">
+          <div className="xl:mx-auto xl:w-fit xl:max-w-full">
           <p className="t-label flex items-center gap-3 text-licht">
             <Beacon />
             {h.label}
