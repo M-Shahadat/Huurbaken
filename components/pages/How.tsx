@@ -10,22 +10,22 @@ export function HowPage({ locale }: { locale: Locale }) {
     <>
       <PageHero label={p.label} title={p.title} sub={p.sub} t={t} locale={locale} seed={5} />
 
-      <section aria-label={p.label} className="on-light bg-kalk text-nacht">
+      <section aria-label={p.label} className="on-light bg-chalk text-night">
         <div className="wrap section">
           <ol className="stagger relative grid gap-4">
             {p.steps.map((s, i) => (
               <li
                 key={s.title}
-                className="reveal grid gap-6 rounded-[1.25rem] bg-white p-6 ring-1 ring-nacht/10 sm:p-8 md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-x-8 lg:grid-cols-[4.5rem_minmax(0,19rem)_minmax(0,1fr)] lg:gap-10"
+                className="reveal grid gap-6 rounded-[1.25rem] bg-white p-6 ring-1 ring-night/10 sm:p-8 md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-x-8 lg:grid-cols-[4.5rem_minmax(0,19rem)_minmax(0,1fr)] lg:gap-10"
               >
-                <span className="t-display grid size-16 place-items-center bg-nacht text-[2.25rem] text-kalk">
+                <span className="t-display grid size-16 place-items-center bg-night text-[2.25rem] text-chalk">
                   {i + 1}
                 </span>
                 <div>
-                  <p className="t-label text-baksteen">{s.time}</p>
+                  <p className="t-label text-brick">{s.time}</p>
                   <h2 className="t-display t-m mt-2">{s.title}</h2>
                 </div>
-                <p className="max-w-[60ch] text-lg text-steen md:col-start-2 lg:col-start-auto lg:pt-1">{s.body}</p>
+                <p className="max-w-[60ch] text-lg text-stone md:col-start-2 lg:col-start-auto lg:pt-1">{s.body}</p>
               </li>
             ))}
           </ol>
@@ -40,20 +40,20 @@ export function HowPage({ locale }: { locale: Locale }) {
             </h2>
             <ul className="mt-10 grid gap-4">
               {p.needs.items.map((n) => (
-                <li key={n} className="flex gap-4 border-b border-kade pb-4 text-lg">
-                  <Check className="mt-1.5 shrink-0 text-licht" />
+                <li key={n} className="flex gap-4 border-b border-quay pb-4 text-lg">
+                  <Check className="mt-1.5 shrink-0 text-beacon" />
                   {n}
                 </li>
               ))}
             </ul>
             <p className="mt-6 text-mist">{p.needs.note}</p>
           </div>
-          <div className="reveal-right rounded-[1.25rem] bg-kalk p-7 text-nacht sm:p-10">
+          <div className="reveal-right rounded-[1.25rem] bg-chalk p-7 text-night sm:p-10">
             <h2 className="t-display text-[clamp(2rem,3.6vw,3.25rem)]">{p.tenants.title}</h2>
-            <p className="t-lede mt-6 text-steen">{p.tenants.body}</p>
+            <p className="t-lede mt-6 text-stone">{p.tenants.body}</p>
             <ul className="stagger mt-8 grid grid-cols-2 gap-3">
               {p.tenants.points.map((pt) => (
-                <li key={pt} className="reveal-pop flex items-center gap-3 rounded-xl bg-white px-4 py-4 font-semibold ring-1 ring-nacht/10">
+                <li key={pt} className="reveal-pop flex items-center gap-3 rounded-xl bg-white px-4 py-4 font-semibold ring-1 ring-night/10">
                   <Beacon />
                   {pt}
                 </li>
@@ -63,7 +63,7 @@ export function HowPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section aria-label={t.faqTitle} className="border-t border-kade">
+      <section aria-label={t.faqTitle} className="border-t border-quay">
         <div className="wrap section">
           <Faq title={t.faqTitle} items={p.faq} />
         </div>

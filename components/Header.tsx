@@ -24,14 +24,14 @@ function LangSwitch({ locale, page, label }: { locale: Locale; page: PageKey; la
     { l: "en", name: "English" },
   ];
   return (
-    <nav aria-label={label} className="flex rounded-full p-1 ring-1 ring-kade">
+    <nav aria-label={label} className="flex rounded-full p-1 ring-1 ring-quay">
       {items.map(({ l, name }) =>
         l === locale ? (
           <span
             key={l}
             aria-current="true"
             title={name}
-            className="t-label grid h-8 min-w-10 place-items-center rounded-full bg-kalk px-2.5 text-nacht"
+            className="t-label grid h-8 min-w-10 place-items-center rounded-full bg-chalk px-2.5 text-night"
           >
             {l.toUpperCase()}
           </span>
@@ -43,7 +43,7 @@ function LangSwitch({ locale, page, label }: { locale: Locale; page: PageKey; la
             lang={l}
             title={name}
             aria-label={`${l.toUpperCase()} – ${name}`}
-            className="t-label grid h-8 min-w-10 place-items-center rounded-full px-2.5 text-mist transition-colors hover:text-kalk focus-visible:outline-2 focus-visible:outline-licht"
+            className="t-label grid h-8 min-w-10 place-items-center rounded-full px-2.5 text-mist transition-colors hover:text-chalk focus-visible:outline-2 focus-visible:outline-beacon"
           >
             {l.toUpperCase()}
           </Link>
@@ -59,13 +59,13 @@ export function Header({ locale, page, t }: { locale: Locale; page: PageKey; t: 
     <header className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-kalk focus:px-4 focus:py-2 focus:text-nacht"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-chalk focus:px-4 focus:py-2 focus:text-night"
       >
         {t.nav.skip}
       </a>
       <div className="wrap">
-        <div className="hdr-bar flex h-16 items-center justify-between gap-4 rounded-[1.25rem] border border-kade/80 bg-nacht/80 pl-4 pr-2 backdrop-blur-md sm:pl-5 lg:h-[4.5rem]">
-          <Link href={href(locale, "home")} aria-label={t.nav.home} className="shrink-0 text-kalk">
+        <div className="hdr-bar flex h-16 items-center justify-between gap-4 rounded-[1.25rem] border border-quay/80 bg-night/80 pl-4 pr-2 backdrop-blur-md sm:pl-5 lg:h-[4.5rem]">
+          <Link href={href(locale, "home")} aria-label={t.nav.home} className="shrink-0 text-chalk">
             <Logo className="h-[1.375rem] w-auto sm:h-6" />
           </Link>
 
@@ -75,14 +75,14 @@ export function Header({ locale, page, t }: { locale: Locale; page: PageKey; t: 
                 key={it.key}
                 href={it.to}
                 aria-current={it.active ? "page" : undefined}
-                className={`group/nav relative rounded-full px-3 py-2.5 text-[0.9375rem] font-medium transition-colors hover:text-kalk xl:px-4 ${
-                  it.active ? "text-kalk" : "text-mist"
+                className={`group/nav relative rounded-full px-3 py-2.5 text-[0.9375rem] font-medium transition-colors hover:text-chalk xl:px-4 ${
+                  it.active ? "text-chalk" : "text-mist"
                 }`}
               >
                 {it.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-3 -bottom-0.5 h-0.5 origin-left bg-licht transition-transform duration-300 xl:inset-x-4 ${
+                  className={`absolute inset-x-3 -bottom-0.5 h-0.5 origin-left bg-beacon transition-transform duration-300 xl:inset-x-4 ${
                     it.active ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100"
                   }`}
                 />
@@ -98,21 +98,21 @@ export function Header({ locale, page, t }: { locale: Locale; page: PageKey; t: 
             <details className="group relative lg:hidden">
               <summary
                 aria-label={t.nav.menu}
-                className="grid size-11 cursor-pointer place-items-center rounded-full text-kalk ring-1 ring-kade transition-colors hover:bg-getij focus-visible:outline-2 focus-visible:outline-licht"
+                className="grid size-11 cursor-pointer place-items-center rounded-full text-chalk ring-1 ring-quay transition-colors hover:bg-tide focus-visible:outline-2 focus-visible:outline-beacon"
               >
                 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
                   <path className="group-open:hidden" d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" strokeWidth="1.8" />
                   <path className="hidden group-open:block" d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.8" />
                 </svg>
               </summary>
-              <div className="menu-panel absolute right-0 top-[calc(100%+0.75rem)] w-[min(20rem,calc(100vw-2rem))] rounded-[1.25rem] border border-kade bg-getij p-3 shadow-2xl shadow-black/40">
+              <div className="menu-panel absolute right-0 top-[calc(100%+0.75rem)] w-[min(20rem,calc(100vw-2rem))] rounded-[1.25rem] border border-quay bg-tide p-3 shadow-2xl shadow-black/40">
                 <ul className="grid">
                   {items.map((it) => (
                     <li key={it.key}>
                       <Link
                         href={it.to}
                         aria-current={it.active ? "page" : undefined}
-                        className="flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-medium transition-colors hover:bg-kade/60 aria-[current=page]:text-licht"
+                        className="flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-medium transition-colors hover:bg-quay/60 aria-[current=page]:text-beacon"
                       >
                         {it.label}
                         <span aria-hidden="true" className="arr text-mist">→</span>

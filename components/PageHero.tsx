@@ -22,7 +22,7 @@ export function PageHero({
   return (
     <section aria-labelledby="page-title" className="relative overflow-hidden pt-32 sm:pt-36 lg:pt-44">
       <div className="wrap">
-        <p className="t-label flex items-center gap-3 text-licht">
+        <p className="t-label flex items-center gap-3 text-beacon">
           <Beacon />
           {label}
         </p>

@@ -12,7 +12,7 @@ export function OfferPage({ locale }: { locale: Locale }) {
       <section aria-labelledby="page-title" className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-40">
         <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <p className="t-label flex items-center gap-3 text-licht">
+            <p className="t-label flex items-center gap-3 text-beacon">
               <Beacon />
               {p.label}
             </p>
@@ -37,7 +37,7 @@ export function OfferPage({ locale }: { locale: Locale }) {
         <SkylineStrip seed={21} className="reveal-strip mt-16 block h-[max(5rem,6.25vw)] w-full lg:mt-24" />
       </section>
 
-      <section aria-label={t.faqTitle} className="on-light bg-kalk text-nacht">
+      <section aria-label={t.faqTitle} className="on-light bg-chalk text-night">
         <div className="wrap section">
           <Faq title={t.faqTitle} items={t.home.faq} light />
         </div>
@@ -55,13 +55,13 @@ function NextSteps({ t }: { t: ReturnType<typeof getDict> }) {
         <ol className="mt-4 grid gap-3">
           {p.next.map((s, i) => (
             <li key={s} className="flex gap-4">
-              <span className="t-label grid size-7 shrink-0 place-items-center bg-licht text-nacht">{i + 1}</span>
+              <span className="t-label grid size-7 shrink-0 place-items-center bg-beacon text-night">{i + 1}</span>
               <span className="pt-0.5">{s}</span>
             </li>
           ))}
         </ol>
       </div>
-      <div className="rounded-[1.25rem] border border-kade p-5">
+      <div className="rounded-[1.25rem] border border-quay p-5">
         <h2 className="t-label text-mist">{p.callTitle}</h2>
         <a href={`tel:${t.footer.phoneHref}`} className="t-display mt-2 block text-3xl underline-offset-4 hover:underline">
           {t.footer.phone}

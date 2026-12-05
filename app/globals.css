@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-nacht: #0a1520;
-  --color-getij: #12243a;
-  --color-kade: #1e3550;
-  --color-licht: #ff8a3d;
-  --color-licht-hover: #ffa061;
-  --color-licht-pressed: #e9732a;
-  --color-baksteen: #a8431a;
-  --color-kalk: #f5f1e8;
-  --color-zand: #e9e2d3;
+  --color-night: #0a1520;
+  --color-tide: #12243a;
+  --color-quay: #1e3550;
+  --color-beacon: #ff8a3d;
+  --color-beacon-hover: #ffa061;
+  --color-beacon-pressed: #e9732a;
+  --color-brick: #a8431a;
+  --color-chalk: #f5f1e8;
+  --color-sand: #e9e2d3;
   --color-mist: #a9b8c6;
-  --color-steen: #5b6b7a;
-  --color-groen: #3cc48b;
-  --color-rood: #ff6b6b;
-  --color-rood-licht: #b3261e;
+  --color-stone: #5b6b7a;
+  --color-green: #3cc48b;
+  --color-red: #ff6b6b;
+  --color-red-deep: #b3261e;
 
   --radius-sm: 6px;
   --radius-md: 12px;
@@ -74,8 +74,8 @@ body {
 }
 
 body {
-  background: var(--color-nacht);
-  color: var(--color-kalk);
+  background: var(--color-night);
+  color: var(--color-chalk);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -136,49 +136,49 @@ body {
     cursor: pointer;
   }
   .btn:focus-visible {
-    outline: 3px solid var(--color-kalk);
+    outline: 3px solid var(--color-chalk);
     outline-offset: 3px;
   }
   .btn-primary {
-    background: var(--color-licht);
-    color: var(--color-nacht);
+    background: var(--color-beacon);
+    color: var(--color-night);
   }
   .btn-primary:hover {
-    background: var(--color-licht-hover);
+    background: var(--color-beacon-hover);
     transform: translateY(-1px);
-    box-shadow: 0 10px 28px -12px var(--color-licht);
+    box-shadow: 0 10px 28px -12px var(--color-beacon);
   }
   .btn-primary:active {
-    background: var(--color-licht-pressed);
+    background: var(--color-beacon-pressed);
     transform: scale(0.98);
     box-shadow: none;
   }
   .btn-primary:disabled {
-    background: var(--color-kade);
+    background: var(--color-quay);
     color: var(--color-mist);
     transform: none;
     box-shadow: none;
     cursor: progress;
   }
   .btn-ghost {
-    color: var(--color-kalk);
-    box-shadow: inset 0 0 0 1.5px var(--color-kade);
+    color: var(--color-chalk);
+    box-shadow: inset 0 0 0 1.5px var(--color-quay);
   }
   .btn-ghost:hover {
     box-shadow: inset 0 0 0 1.5px var(--color-mist);
   }
   .btn-ghost:active {
-    background: var(--color-getij);
+    background: var(--color-tide);
   }
   .on-light .btn-ghost {
-    color: var(--color-nacht);
+    color: var(--color-night);
     box-shadow: inset 0 0 0 1.5px #cfc6b3;
   }
   .on-light .btn-ghost:hover {
-    box-shadow: inset 0 0 0 1.5px var(--color-nacht);
+    box-shadow: inset 0 0 0 1.5px var(--color-night);
   }
   .on-light .btn:focus-visible {
-    outline-color: var(--color-nacht);
+    outline-color: var(--color-night);
   }
 
   .link {
@@ -198,9 +198,9 @@ body {
     min-height: 3.25rem;
     padding: 0 1rem;
     border-radius: var(--radius-md);
-    border: 1.5px solid var(--color-kade);
-    background: var(--color-nacht);
-    color: var(--color-kalk);
+    border: 1.5px solid var(--color-quay);
+    background: var(--color-night);
+    color: var(--color-chalk);
     font-size: 1rem;
     transition: border-color 0.15s, box-shadow 0.15s;
   }
@@ -217,14 +217,14 @@ body {
   }
   .field:focus {
     outline: none;
-    border-color: var(--color-licht);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-licht) 22%, transparent);
+    border-color: var(--color-beacon);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-beacon) 22%, transparent);
   }
   .field[aria-invalid="true"] {
-    border-color: var(--color-rood);
+    border-color: var(--color-red);
   }
   .field[aria-invalid="true"]:focus {
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-rood) 22%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-red) 22%, transparent);
   }
 
   .chip {
@@ -233,7 +233,7 @@ body {
     min-height: 2.75rem;
     padding-inline: 1rem;
     border-radius: 999px;
-    border: 1.5px solid var(--color-kade);
+    border: 1.5px solid var(--color-quay);
     font-size: 0.9375rem;
     font-weight: 500;
     cursor: pointer;
@@ -243,12 +243,12 @@ body {
     border-color: var(--color-mist);
   }
   input:checked + .chip {
-    background: var(--color-kalk);
-    border-color: var(--color-kalk);
-    color: var(--color-nacht);
+    background: var(--color-chalk);
+    border-color: var(--color-chalk);
+    color: var(--color-night);
   }
   input:focus-visible + .chip {
-    outline: 3px solid var(--color-licht);
+    outline: 3px solid var(--color-beacon);
     outline-offset: 2px;
   }
 }
@@ -430,7 +430,7 @@ details[open] > .menu-panel {
   inset: 0 0 auto 0;
   z-index: 100;
   height: 3px;
-  background: var(--color-licht);
+  background: var(--color-beacon);
   transform-origin: left;
   transform: scaleX(0);
   opacity: 0;

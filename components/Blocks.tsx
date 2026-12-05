@@ -22,7 +22,7 @@ export function Cross({ className = "" }: { className?: string }) {
 
 /** Small square marker taken from the bar in the logo. */
 export function Beacon({ className = "" }: { className?: string }) {
-  return <span aria-hidden="true" className={`beacon-in inline-block size-2 shrink-0 bg-licht ${className}`} />;
+  return <span aria-hidden="true" className={`beacon-in inline-block size-2 shrink-0 bg-beacon ${className}`} />;
 }
 
 const TRUST_ICONS = [
@@ -57,7 +57,7 @@ export function TrustList({ items, className = "" }: { items: string[]; classNam
       <ul className="grid grid-cols-1 justify-start gap-x-6 gap-y-4 @xs:grid-cols-[auto_auto] @4xl:grid-cols-4">
         {items.map((s, i) => (
           <li key={s} className="flex items-center gap-2.5">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-getij ring-1 ring-kade">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-tide ring-1 ring-quay">
               <svg
                 width="20"
                 height="20"
@@ -68,12 +68,12 @@ export function TrustList({ items, className = "" }: { items: string[]; classNam
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="text-licht"
+                className="text-beacon"
               >
                 {TRUST_ICONS[i % TRUST_ICONS.length]}
               </svg>
             </span>
-            <span className="text-[0.9375rem] font-medium leading-snug text-kalk/90">{s}</span>
+            <span className="text-[0.9375rem] font-medium leading-snug text-chalk/90">{s}</span>
           </li>
         ))}
       </ul>
@@ -85,15 +85,15 @@ export function Faq({ title, items, light = false }: { title: string; items: { q
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
       <h2 className="reveal-wipe t-display t-l">{title}</h2>
-      <div className={`stagger border-t ${light ? "border-nacht/15" : "border-kade"}`}>
+      <div className={`stagger border-t ${light ? "border-night/15" : "border-quay"}`}>
         {items.map((it) => (
-          <details key={it.q} className={`reveal faq group border-b ${light ? "border-nacht/15" : "border-kade"}`}>
-            <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-6 py-4 text-lg font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-licht">
+          <details key={it.q} className={`reveal faq group border-b ${light ? "border-night/15" : "border-quay"}`}>
+            <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-6 py-4 text-lg font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-beacon">
               <span>{it.q}</span>
               <span
                 aria-hidden="true"
                 className={`grid size-9 shrink-0 place-items-center rounded-full ring-1 transition-transform group-open:rotate-45 ${
-                  light ? "ring-nacht/20" : "ring-kade"
+                  light ? "ring-night/20" : "ring-quay"
                 }`}
               >
                 <svg width="14" height="14" viewBox="0 0 14 14">
@@ -101,7 +101,7 @@ export function Faq({ title, items, light = false }: { title: string; items: { q
                 </svg>
               </span>
             </summary>
-            <p className={`max-w-[60ch] pb-6 pr-12 ${light ? "text-steen" : "text-mist"}`}>{it.a}</p>
+            <p className={`max-w-[60ch] pb-6 pr-12 ${light ? "text-stone" : "text-mist"}`}>{it.a}</p>
           </details>
         ))}
       </div>
@@ -112,7 +112,7 @@ export function Faq({ title, items, light = false }: { title: string; items: { q
 /** Closing call to action with the form, repeated at the bottom of every page. */
 export function CtaBand({ t, locale, id = "cta" }: { t: Dict; locale: Locale; id?: string }) {
   return (
-    <section aria-labelledby={`${id}-title`} className="relative overflow-hidden border-t border-kade bg-nacht">
+    <section aria-labelledby={`${id}-title`} className="relative overflow-hidden border-t border-quay bg-night">
       <div className="wrap section grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-20">
         <div>
           <h2 id={`${id}-title`} className="reveal-wipe t-display t-l max-w-[17ch]">

@@ -143,13 +143,13 @@ export function OfferForm({
     setShowSummary(false);
   }
 
-  const card = "rounded-[1.25rem] border border-kade bg-getij p-6 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)] sm:p-8";
+  const card = "rounded-[1.25rem] border border-quay bg-tide p-6 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)] sm:p-8";
 
   if (status === "success") {
     const first = values.name.trim().split(/\s+/)[0] || "";
     return (
       <div ref={successRef} tabIndex={-1} role="status" className={`${card} enter outline-none`}>
-        <div className="grid size-12 place-items-center rounded-full bg-groen text-nacht">
+        <div className="grid size-12 place-items-center rounded-full bg-green text-night">
           <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
             <path d="M5 11.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -159,7 +159,7 @@ export function OfferForm({
         <ol className="mt-6 grid gap-3">
           {f.success.steps.map((s, i) => (
             <li key={s} className="flex gap-4">
-              <span className="t-label grid size-7 shrink-0 place-items-center rounded-full bg-kade text-kalk">{i + 1}</span>
+              <span className="t-label grid size-7 shrink-0 place-items-center rounded-full bg-quay text-chalk">{i + 1}</span>
               <span className="pt-0.5">{s}</span>
             </li>
           ))}
@@ -193,7 +193,7 @@ export function OfferForm({
           {...props}
         />
         {err ? (
-          <p id={id(`${name}-err`)} className="flex items-start gap-1.5 text-sm text-rood">
+          <p id={id(`${name}-err`)} className="flex items-start gap-1.5 text-sm text-red">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="mt-0.5 shrink-0">
               <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.5" />
               <path d="M8 4.5v4.2M8 10.8v.7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -231,8 +231,8 @@ export function OfferForm({
         <div className="mb-5 flex items-center justify-between gap-4">
           <p className="t-label text-mist">{f.step.replace("{n}", String(step))}</p>
           <div className="flex gap-1.5" aria-hidden="true">
-            <span className="h-1.5 w-8 rounded-full bg-licht" />
-            <span className={`h-1.5 w-8 rounded-full transition-colors ${step === 2 ? "bg-licht" : "bg-kade"}`} />
+            <span className="h-1.5 w-8 rounded-full bg-beacon" />
+            <span className={`h-1.5 w-8 rounded-full transition-colors ${step === 2 ? "bg-beacon" : "bg-quay"}`} />
           </div>
         </div>
       )}
@@ -247,13 +247,13 @@ export function OfferForm({
           </div>
         ) : (
           <div key="s2" className="enter grid gap-4">
-            <p className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-nacht/60 px-4 py-3 text-sm">
+            <p className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-night/60 px-4 py-3 text-sm">
               <span className="font-semibold">
                 {formatPostcode(values.postcode)} · {values.houseNumber}
               </span>
               <button
                 type="button"
-                className="link text-mist hover:text-kalk"
+                className="link text-mist hover:text-chalk"
                 onClick={() => {
                   movedStep.current = true;
                   movedBack.current = true;
@@ -315,12 +315,12 @@ export function OfferForm({
       )}
 
       {showSummary && Object.values(errors).some(Boolean) && (
-        <p role="alert" className="mt-5 rounded-xl border border-rood/50 bg-rood/10 px-4 py-3 text-sm text-kalk">
+        <p role="alert" className="mt-5 rounded-xl border border-red/50 bg-red/10 px-4 py-3 text-sm text-chalk">
           {f.errors.summary}
         </p>
       )}
       {status === "error" && (
-        <p role="alert" className="mt-5 rounded-xl border border-rood/50 bg-rood/10 px-4 py-3 text-sm text-kalk">
+        <p role="alert" className="mt-5 rounded-xl border border-red/50 bg-red/10 px-4 py-3 text-sm text-chalk">
           {f.errors.network}
         </p>
       )}

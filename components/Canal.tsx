@@ -12,7 +12,7 @@ export type HouseSpec = {
   tone?: number; // 0..4 facade shade
   lit?: number[]; // window indices with warm light
   blink?: number[]; // window indices that switch on and off
-  signal?: boolean; // gable window in bakenlicht (the "beacon")
+  signal?: boolean; // gable window in the beacon orange
   shop?: boolean; // shopfront on the ground floor
   scaffold?: boolean; // needs work
   floors?: number;

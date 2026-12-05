@@ -20,7 +20,7 @@ export default function GlobalNotFound() {
             </a>
             <div className="mt-20 grid gap-12 md:grid-cols-2">
               <div lang="nl">
-                <p className="t-label text-licht">404</p>
+                <p className="t-label text-beacon">404</p>
                 <h1 className="t-display t-l mt-4">Deze pagina bestaat niet.</h1>
                 <p className="mt-4 text-mist">De link is misschien oud of verkeerd getypt.</p>
                 <a href="/nl/" className="btn btn-primary mt-8">Naar de homepage</a>
