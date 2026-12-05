@@ -235,14 +235,15 @@ export function CanalScene({ className = "" }: { className?: string }) {
   const ripples = Array.from({ length: 38 }, () => ({ x: rand() * W, y: base + 10 + rand() * 70, w: 20 + rand() * 90 }));
 
   return (
-    <svg
-      className={className}
-      viewBox={`0 0 ${W} ${H}`}
-      preserveAspectRatio="xMidYMax slice"
-      role="img"
-      aria-label="Illustration of Dutch canal houses at night"
-      focusable="false"
-    >
+<svg
+  className={className}
+  viewBox={`0 0 ${W} ${H}`}
+  preserveAspectRatio="xMidYMax slice"
+  overflow="visible"
+  role="img"
+  aria-label="Illustration of Dutch canal houses at night"
+  focusable="false"
+>
       <defs>
         <linearGradient id="cs-water" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#0d1c2c" />
