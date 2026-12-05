@@ -22,8 +22,40 @@
 }
 
 @theme inline {
-  --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
+  --font-display: var(--font-archivo);
   --font-sans: var(--font-instrument), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Fallbacks for the headline font while Archivo loads. Each is scaled (size-adjust) so its
+   uppercase text is as wide as Archivo at 75% width: lines break in the same places and
+   nothing moves when the real font swaps in. Ratios measured on the site's own headlines. */
+@font-face {
+  font-family: "HB Display Narrow";
+  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"), local("Liberation Sans Narrow Bold"), local("LiberationSansNarrow-Bold");
+  font-weight: 700 800;
+  font-stretch: 75% 100%;
+  size-adjust: 98.2%;
+}
+@font-face {
+  font-family: "HB Display Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  font-weight: 700 800;
+  font-stretch: 75% 100%;
+  size-adjust: 81%;
+}
+@font-face {
+  font-family: "HB Display Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 700 800;
+  font-stretch: 75% 100%;
+  size-adjust: 87.6%;
+}
+@font-face {
+  font-family: "HB Display DejaVu";
+  src: local("DejaVu Sans Bold"), local("DejaVuSans-Bold");
+  font-weight: 700 800;
+  font-stretch: 75% 100%;
+  size-adjust: 72.8%;
 }
 
 :root {

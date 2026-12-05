@@ -60,7 +60,7 @@ To change text, edit `content/nl.ts` and `content/en.ts`. TypeScript flags any k
 
 - Every page is pre-rendered HTML. CSS is inlined, so there's no render-blocking stylesheet.
 - The illustrations are inline SVG generated at build time: no image downloads.
-- Two self-hosted font files (64 KB together), preloaded with `font-display: swap`.
+- Two self-hosted font files (53 KB together), preloaded with `font-display: swap`. Archivo is cut down to capitals, digits and punctuation (all Archivo text is uppercase), and its fallback fonts are scaled to the same width, so headlines don't shift when it loads.
 - The only client-side JavaScript component is the offer form. The menu and FAQ use native `<details>` elements.
 
 Lighthouse on the home page (local build): 100 performance on desktop and mobile, with LCP 0.3 s on desktop and 1.1 s on mobile and CLS 0.
