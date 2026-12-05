@@ -22,7 +22,7 @@ export function Cross({ className = "" }: { className?: string }) {
 
 /** Small square marker taken from the bar in the logo. */
 export function Beacon({ className = "" }: { className?: string }) {
-  return <span aria-hidden="true" className={`inline-block size-2 shrink-0 bg-licht ${className}`} />;
+  return <span aria-hidden="true" className={`beacon-in inline-block size-2 shrink-0 bg-licht ${className}`} />;
 }
 
 const TRUST_ICONS = [
@@ -84,10 +84,10 @@ export function TrustList({ items, className = "" }: { items: string[]; classNam
 export function Faq({ title, items, light = false }: { title: string; items: { q: string; a: string }[]; light?: boolean }) {
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-      <h2 className="reveal t-display t-l">{title}</h2>
-      <div className={`border-t ${light ? "border-nacht/15" : "border-kade"}`}>
+      <h2 className="reveal-wipe t-display t-l">{title}</h2>
+      <div className={`stagger border-t ${light ? "border-nacht/15" : "border-kade"}`}>
         {items.map((it) => (
-          <details key={it.q} className={`faq group border-b ${light ? "border-nacht/15" : "border-kade"}`}>
+          <details key={it.q} className={`reveal faq group border-b ${light ? "border-nacht/15" : "border-kade"}`}>
             <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-6 py-4 text-lg font-semibold transition-colors hover:text-licht focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-licht">
               <span>{it.q}</span>
               <span
@@ -115,15 +115,17 @@ export function CtaBand({ t, locale, id = "cta" }: { t: Dict; locale: Locale; id
     <section aria-labelledby={`${id}-title`} className="relative overflow-hidden border-t border-kade bg-nacht">
       <div className="wrap section grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-20">
         <div>
-          <h2 id={`${id}-title`} className="reveal t-display t-l max-w-[17ch]">
+          <h2 id={`${id}-title`} className="reveal-wipe t-display t-l max-w-[17ch]">
             {t.cta.title}
           </h2>
           <p className="t-lede mt-6 max-w-[42ch] text-mist">{t.cta.body}</p>
-          <TrustList items={t.trust} className="mt-10" />
+          <TrustList items={t.trust} className="reveal mt-10" />
         </div>
-        <OfferForm t={t} locale={locale} variant="compact" idPrefix={id} />
+        <div className="reveal-right">
+          <OfferForm t={t} locale={locale} variant="compact" idPrefix={id} />
+        </div>
       </div>
-      <SkylineStrip seed={11} className="block h-[max(5rem,6.25vw)] w-full" />
+      <SkylineStrip seed={11} className="reveal-strip block h-[max(5rem,6.25vw)] w-full" />
     </section>
   );
 }

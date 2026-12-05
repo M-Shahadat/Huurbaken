@@ -41,7 +41,7 @@ export function PageHero({
           </div>
         </div>
       </div>
-      <SkylineStrip seed={seed} className="mt-14 block h-[max(5.5rem,6.25vw)] w-full lg:mt-20" />
+      <SkylineStrip seed={seed} className="reveal-strip mt-14 block h-[max(5.5rem,6.25vw)] w-full lg:mt-20" />
     </section>
   );
 }

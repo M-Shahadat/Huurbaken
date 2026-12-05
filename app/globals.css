@@ -284,18 +284,87 @@ main {
   animation: page-in 0.4s ease-out both;
 }
 
-/* Reveal on scroll (CSS only; browsers without support show content as is) */
+/* ---------- Scroll animations ----------
+   CSS scroll-driven animations: no JavaScript, run off the main thread.
+   Browsers without support simply show everything in place.
+   They animate `translate`, `scale` and `clip-path` (never opacity, so text keeps full
+   contrast) and leave `transform` free for hover effects. */
 @supports (animation-timeline: view()) {
-  /* Transform only, so text is never semi-transparent (keeps contrast checks clean) */
   @keyframes reveal-rise {
-    from { transform: translateY(40px); }
-    to { transform: none; }
+    from { translate: 0 44px; }
+    to { translate: 0 0; }
   }
-  .reveal {
-    animation: reveal-rise linear both;
+  @keyframes reveal-far {
+    from { translate: 0 90px; }
+    to { translate: 0 0; }
+  }
+  @keyframes reveal-left {
+    from { translate: -56px 0; }
+    to { translate: 0 0; }
+  }
+  @keyframes reveal-right {
+    from { translate: 56px 0; }
+    to { translate: 0 0; }
+  }
+  @keyframes reveal-pop {
+    from { scale: 0.92; translate: 0 36px; }
+    to { scale: 1; translate: 0 0; }
+  }
+  @keyframes reveal-wipe {
+    from { clip-path: inset(0 0 100% 0); translate: 0 32px; }
+    to { clip-path: inset(0 0 -10% 0); translate: 0 0; }
+  }
+  @keyframes strip-rise {
+    from { translate: 0 45%; }
+    to { translate: 0 0; }
+  }
+  @keyframes hero-drift {
+    to { translate: 0 22%; }
+  }
+  @keyframes beacon-in {
+    from { scale: 0; rotate: -90deg; }
+    to { scale: 1; rotate: 0deg; }
+  }
+
+  .reveal, .reveal-far, .reveal-left, .reveal-right, .reveal-pop, .reveal-wipe {
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation-fill-mode: both;
     animation-timeline: view();
-    animation-range: entry 0% entry 70%;
+    animation-range: entry 0% entry 75%;
   }
+  .reveal { animation-name: reveal-rise; }
+  .reveal-far { animation-name: reveal-far; animation-range: entry 0% cover 35%; }
+  .reveal-left { animation-name: reveal-left; }
+  .reveal-right { animation-name: reveal-right; }
+  .reveal-pop { animation-name: reveal-pop; animation-range: entry 0% entry 90%; }
+  .reveal-wipe { animation-name: reveal-wipe; animation-range: entry 15% entry 85%; }
+
+  /* Items in a list come in one after another */
+  .stagger > :nth-child(2) { animation-range: entry 8% entry 83%; }
+  .stagger > :nth-child(3) { animation-range: entry 16% entry 91%; }
+  .stagger > :nth-child(4) { animation-range: entry 24% entry 99%; }
+  .stagger > :nth-child(5) { animation-range: entry 30% cover 30%; }
+  .stagger > :nth-child(6) { animation-range: entry 36% cover 34%; }
+
+  /* Skyline strips rise out of the section edge */
+  .reveal-strip {
+    animation: strip-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+  /* Hero houses sink slowly as you scroll past (parallax) */
+  .hero-drift {
+    animation: hero-drift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  /* The small orange squares spin in */
+  .beacon-in {
+    animation: beacon-in cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    animation-timeline: view();
+    animation-range: entry 20% entry 100%;
+  }
+
   /* Header bar becomes more solid once you scroll */
   @keyframes hdr-solid {
     to {
@@ -399,5 +468,7 @@ details > summary::-webkit-details-marker { display: none; }
     scroll-behavior: auto !important;
   }
   .win-toggle { opacity: 0; }
-  .reveal, .enter { opacity: 1 !important; transform: none !important; }
+  .reveal, .reveal-far, .reveal-left, .reveal-right, .reveal-pop, .reveal-wipe, .reveal-strip, .hero-drift, .beacon-in, .enter {
+    opacity: 1 !important; transform: none !important; translate: none !important; scale: none !important; clip-path: none !important;
+  }
 }

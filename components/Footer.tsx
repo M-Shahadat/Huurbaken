@@ -9,12 +9,12 @@ export function Footer({ locale, t }: { locale: Locale; t: Dict }) {
   const year = 2026;
   return (
     <footer className="border-t border-kade bg-nacht">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] md:py-20">
-        <div className="max-w-sm">
+      <div className="stagger wrap grid gap-12 py-16 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] md:py-20">
+        <div className="reveal max-w-sm">
           <Logo className="h-7 w-auto text-kalk" />
           <p className="mt-5 text-mist">{t.footer.about}</p>
         </div>
-        <div>
+        <div className="reveal">
           <h2 className="t-label text-mist">{t.footer.pages}</h2>
           <ul className="mt-4 grid gap-1">
             {PAGES.map((p) => (
@@ -31,7 +31,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dict }) {
             </li>
           </ul>
         </div>
-        <div>
+        <div className="reveal">
           <h2 className="t-label text-mist">{t.footer.contact}</h2>
           <ul className="mt-4 grid gap-1">
             <li>

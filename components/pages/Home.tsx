@@ -33,13 +33,13 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
           </div>
         </div>
-        <CanalScene className="pointer-events-none mt-6 block h-[max(13rem,15.84vw)] w-full" />
+        <CanalScene className="hero-drift pointer-events-none mt-6 block h-[max(13rem,15.84vw)] w-full" />
       </section>
 
       {/* The law + comparison */}
       <section aria-labelledby="law-title" className="on-light bg-kalk text-nacht">
         <div className="wrap pb-[calc(var(--section)+1rem)] pt-[var(--section)]">
-          <div className="reveal">
+          <div className="reveal-wipe">
             <p className="t-label flex items-center gap-3 text-baksteen">
               <Beacon />
               {h.law.label}
@@ -48,15 +48,15 @@ export function HomePage({ locale }: { locale: Locale }) {
               {h.law.title}
             </h2>
           </div>
-          <div className="reveal mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-20">
-            <p className="t-lede max-w-[58ch]">{h.law.body}</p>
-            <p className="t-display self-end text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.05] lg:border-l-4 lg:border-licht lg:pl-7">
+          <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-20">
+            <p className="reveal-left t-lede max-w-[58ch]">{h.law.body}</p>
+            <p className="reveal-right t-display self-end text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.05] lg:border-l-4 lg:border-licht lg:pl-7">
               {h.law.problem}
             </p>
           </div>
 
           {/* Comparison: tablet and desktop */}
-          <div className="reveal relative mt-20 hidden md:block lg:mt-24">
+          <div className="reveal-pop relative mt-20 hidden md:block lg:mt-24">
             <div aria-hidden="true" className="absolute inset-y-0 left-0 right-[40%] rounded-l-[1.5rem] bg-white ring-1 ring-nacht/10" />
             <div
               aria-hidden="true"
@@ -107,7 +107,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
 
           {/* Comparison: phone, one card per row */}
-          <ul className="mt-14 grid gap-4 md:hidden">
+          <ul className="stagger mt-14 grid gap-4 md:hidden">
             {h.law.rows.map(([label, usual, us]) => (
               <li key={label} className="reveal overflow-hidden rounded-2xl bg-white ring-1 ring-nacht/10">
                 <p className="t-display px-5 pt-5 text-xl">{label}</p>
@@ -134,11 +134,11 @@ export function HomePage({ locale }: { locale: Locale }) {
       {/* Numbers */}
       <section aria-label="Huurbaken in numbers" className="border-b border-kade">
         <div className="wrap">
-          <dl className="grid grid-cols-2 lg:grid-cols-4">
+          <dl className="stagger grid grid-cols-2 lg:grid-cols-4">
             {h.numbers.map((n, i) => (
               <div
                 key={n.label}
-                className={`reveal flex flex-col-reverse justify-end gap-3 border-kade py-10 sm:py-14 ${i % 2 === 1 ? "border-l pl-5 sm:pl-8" : "pr-5"} ${
+                className={`reveal-pop flex flex-col-reverse justify-end gap-3 border-kade py-10 sm:py-14 ${i % 2 === 1 ? "border-l pl-5 sm:pl-8" : "pr-5"} ${
                   i > 1 ? "border-t lg:border-t-0" : ""
                 } ${i >= 1 ? "lg:border-l lg:pl-8" : ""}`}
               >
@@ -156,7 +156,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       {/* Steps */}
       <section aria-labelledby="steps-title">
         <div className="wrap section">
-          <div className="reveal flex flex-wrap items-end justify-between gap-6">
+          <div className="reveal-wipe flex flex-wrap items-end justify-between gap-6">
             <h2 id="steps-title" className="t-display t-l max-w-[18ch]">
               {h.steps.title}
             </h2>
@@ -164,7 +164,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               {h.steps.link}
             </TextLink>
           </div>
-          <ol className="mt-14 grid gap-5 lg:grid-cols-3">
+          <ol className="stagger mt-14 grid gap-5 lg:grid-cols-3">
             {h.steps.items.map((s, i) => (
               <li key={s.title} className="reveal lift relative rounded-[1.25rem] border border-kade bg-getij p-7 hover:border-mist/40 sm:p-8">
                 <span className="t-display grid size-14 place-items-center bg-licht text-[2rem] text-nacht">{i + 1}</span>
@@ -179,7 +179,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       {/* What we buy */}
       <section aria-labelledby="buy-title" className="on-light bg-kalk text-nacht">
         <div className="wrap section grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-          <div className="reveal">
+          <div className="reveal-left">
             <h2 id="buy-title" className="t-display t-l">
               {h.buy.title}
             </h2>
@@ -190,11 +190,11 @@ export function HomePage({ locale }: { locale: Locale }) {
               </TextLink>
             </div>
           </div>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <ul className="stagger grid grid-cols-2 gap-3 sm:grid-cols-3">
             {t.buy.types.slice(0, 6).map((ty, i) => (
               <li
                 key={ty.key}
-                className={`reveal lift overflow-hidden rounded-2xl bg-nacht text-kalk ${i > 3 ? "hidden sm:block" : ""}`}
+                className={`reveal-pop lift overflow-hidden rounded-2xl bg-nacht text-kalk ${i > 3 ? "hidden sm:block" : ""}`}
               >
                 <TypeArt type={ty.key} className="block h-auto w-full px-3 pt-5" />
                 <p className="px-4 pb-4 pt-3 text-[0.9375rem] font-semibold leading-snug">{ty.title}</p>
@@ -207,10 +207,10 @@ export function HomePage({ locale }: { locale: Locale }) {
       {/* Quotes */}
       <section aria-labelledby="quotes-title">
         <div className="wrap section">
-          <h2 id="quotes-title" className="reveal t-display t-l max-w-[22ch]">
+          <h2 id="quotes-title" className="reveal-wipe t-display t-l max-w-[22ch]">
             {h.quotes.title}
           </h2>
-          <ul className="mt-14 grid gap-5 lg:grid-cols-3">
+          <ul className="stagger mt-14 grid gap-5 lg:grid-cols-3">
             {h.quotes.items.map((q) => (
               <li key={q.name} className="reveal">
                 <figure className="lift flex h-full flex-col rounded-[1.25rem] border border-kade bg-getij p-7 hover:border-mist/40 sm:p-8">

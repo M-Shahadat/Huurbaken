@@ -12,7 +12,7 @@ export function HowPage({ locale }: { locale: Locale }) {
 
       <section aria-label={p.label} className="on-light bg-kalk text-nacht">
         <div className="wrap section">
-          <ol className="relative grid gap-4">
+          <ol className="stagger relative grid gap-4">
             {p.steps.map((s, i) => (
               <li
                 key={s.title}
@@ -34,7 +34,7 @@ export function HowPage({ locale }: { locale: Locale }) {
 
       <section aria-labelledby="needs-title">
         <div className="wrap section grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="reveal">
+          <div className="reveal-left">
             <h2 id="needs-title" className="t-display t-l">
               {p.needs.title}
             </h2>
@@ -48,12 +48,12 @@ export function HowPage({ locale }: { locale: Locale }) {
             </ul>
             <p className="mt-6 text-mist">{p.needs.note}</p>
           </div>
-          <div className="reveal rounded-[1.25rem] bg-kalk p-7 text-nacht sm:p-10">
+          <div className="reveal-right rounded-[1.25rem] bg-kalk p-7 text-nacht sm:p-10">
             <h2 className="t-display text-[clamp(2rem,3.6vw,3.25rem)]">{p.tenants.title}</h2>
             <p className="t-lede mt-6 text-steen">{p.tenants.body}</p>
-            <ul className="mt-8 grid grid-cols-2 gap-3">
+            <ul className="stagger mt-8 grid grid-cols-2 gap-3">
               {p.tenants.points.map((pt) => (
-                <li key={pt} className="flex items-center gap-3 rounded-xl bg-white px-4 py-4 font-semibold ring-1 ring-nacht/10">
+                <li key={pt} className="reveal-pop flex items-center gap-3 rounded-xl bg-white px-4 py-4 font-semibold ring-1 ring-nacht/10">
                   <Beacon />
                   {pt}
                 </li>

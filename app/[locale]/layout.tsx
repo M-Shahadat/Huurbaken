@@ -4,6 +4,7 @@ import "../globals.css";
 import { archivo, instrument } from "../fonts";
 import { SITE_URL, isLocale, locales } from "@/lib/i18n";
 import { NavProgress } from "@/components/NavProgress";
+import { ScrollToHash } from "@/components/ScrollToHash";
 
 export const dynamicParams = false;
 
@@ -44,6 +45,7 @@ export default async function LocaleLayout({
     <html lang={locale} className={`${archivo.variable} ${instrument.variable}`}>
       <body>
         <NavProgress />
+        <ScrollToHash />
         {children}
       </body>
     </html>
