@@ -4,7 +4,7 @@ Website for Huurbaken, a fictional Dutch company that buys rented homes and buil
 
 - **Stack:** Next.js 16 (App Router, static export), TypeScript, Tailwind CSS 4
 - **Languages:** Dutch (`/nl/`) and English (`/en/`), with a language switch that keeps you on the same page
-- **Brand:** logo, colours, fonts and brand guide are in [`/brand`](brand/README.md)
+- **Brand:** colours, fonts and logo follow the Huurbaken brand identity kit (kept outside this repo). The values the site uses are in `app/globals.css` (colours, radii) and `app/fonts.ts` (fonts)
 
 ## Pages
 
@@ -46,11 +46,11 @@ The offer form validates input and shows every state (errors, sending, success, 
 ## Where things are
 
 ```
-app/            routes, layouts, fonts, global styles
+app/            routes, layouts, global styles
+app/fonts/      the two web fonts and their licences (SIL Open Font License)
 components/     header, footer, form, illustrations, page sections
 content/        all copy: nl.ts and en.ts (same structure)
 lib/            routing and slugs (i18n.ts), form submission (lead.ts)
-brand/          brand identity: logo, favicon, colours, fonts, guide
 public/         favicons, manifest, host config
 ```
 
