@@ -120,6 +120,8 @@ export const nl: Dict = {
     label: "Voor verhuurders",
     title: "De meeste kopers willen het leeg.",
     titleAccent: "Wij niet.",
+    titleLines: ["De meeste kopers", "willen het leeg."],
+    accentOwnLine: true,
     sub: "Huurbaken koopt verhuurde woningen en panden in heel Nederland, met de huurders erin. Stuur ons het adres en u ontvangt binnen 48 uur een schriftelijk bod.",
     law: {
       label: "De wet",

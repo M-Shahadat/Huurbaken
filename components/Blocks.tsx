@@ -54,10 +54,10 @@ const TRUST_ICONS = [
 export function TrustList({ items, className = "" }: { items: string[]; className?: string }) {
   return (
     <div className={`@container ${className}`}>
-      <ul className="grid grid-cols-1 gap-x-8 gap-y-4 @xs:grid-cols-2 @4xl:grid-cols-4">
+      <ul className="grid grid-cols-1 justify-start gap-x-6 gap-y-4 @xs:grid-cols-[auto_auto] @4xl:grid-cols-4">
         {items.map((s, i) => (
-          <li key={s} className="flex items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-getij ring-1 ring-kade">
+          <li key={s} className="flex items-center gap-2.5">
+            <span className="grid size-9 shrink-0 place-items-center rounded-[0.625rem] bg-getij ring-1 ring-kade">
               <svg
                 width="20"
                 height="20"

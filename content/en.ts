@@ -118,6 +118,10 @@ export const en = {
     label: "For landlords",
     title: "Most buyers want it empty.",
     titleAccent: "We don't.",
+    // Line breaks on desktop. They match how the headline wraps naturally; fixing them lets
+    // the content below take exactly the headline's width.
+    titleLines: ["Most buyers want", "it empty."],
+    accentOwnLine: false,
     sub: "Huurbaken buys rented homes and buildings across the Netherlands, with the tenants in place. Send us the address and you get a written offer within 48 hours.",
     law: {
       label: "Dutch law",

@@ -14,14 +14,26 @@ export function HomePage({ locale }: { locale: Locale }) {
       {/* Hero */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-40">
         <div className="wrap">
+          {/* From 1280px wide this block is exactly as wide as the headline's longest line.
+              The content below doesn't add to that width (contain: inline-size), it fills it. */}
+          <div className="xl:w-fit xl:max-w-full">
           <p className="t-label flex items-center gap-3 text-licht">
             <Beacon />
             {h.label}
           </p>
-          <h1 id="hero-title" className="enter-h t-display t-xl mt-6 max-w-[18ch]">
-            {h.title} <span className="text-licht">{h.titleAccent}</span>
+          <h1 id="hero-title" className="enter-h t-display t-xl mt-6 max-w-[18ch] xl:max-w-none">
+            {h.titleLines.map((line, i) => {
+              const last = i === h.titleLines.length - 1;
+              return (
+                <span key={line} className="xl:block">
+                  {line}{" "}
+                  {last && !h.accentOwnLine && <span className="text-licht">{h.titleAccent}</span>}
+                </span>
+              );
+            })}
+            {h.accentOwnLine && <span className="text-licht xl:block">{h.titleAccent}</span>}
           </h1>
-          <div className="mt-8 grid items-start gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,29rem)] lg:gap-16">
+          <div className="mt-8 grid items-start gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,29rem)] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.68fr)] xl:gap-x-[4%] xl:[contain:inline-size]">
             <div>
               <p className="enter t-lede max-w-[46ch] text-mist" style={{ "--delay": "80ms" } as React.CSSProperties}>
                 {h.sub}
@@ -31,6 +43,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <div className="enter relative z-10 lg:mb-[-9rem]" style={{ "--delay": "160ms" } as React.CSSProperties}>
               <OfferForm t={t} locale={locale} variant="compact" idPrefix="hero" />
             </div>
+          </div>
           </div>
         </div>
         <CanalScene className="hero-drift pointer-events-none mt-6 block h-[max(13rem,15.84vw)] w-full" />
