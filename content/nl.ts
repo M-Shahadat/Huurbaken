@@ -101,6 +101,7 @@ export const nl: Dict = {
   },
 
   footer: {
+    tagline: "Verhuurd verkopen, zonder omwegen.",
     about: "Wij kopen verhuurde woningen en panden in Nederland, met de huurders erin.",
     pages: "Pagina's",
     contact: "Contact",

@@ -3,7 +3,7 @@ export function PageSkeleton() {
   return (
     <div aria-busy="true" aria-label="Loading" className="min-h-svh">
       <div className="wrap pt-3 sm:pt-4">
-        <div className="flex h-16 items-center justify-between rounded-2xl border border-kade/80 px-5 lg:h-[4.5rem]">
+        <div className="flex h-16 items-center justify-between rounded-[1.25rem] border border-kade/80 px-5 lg:h-[4.5rem]">
           <div className="skel h-6 w-36" />
           <div className="hidden gap-6 lg:flex">
             <div className="skel h-4 w-14" />

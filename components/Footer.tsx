@@ -12,20 +12,21 @@ export function Footer({ locale, t }: { locale: Locale; t: Dict }) {
       <div className="stagger wrap grid gap-12 py-16 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] md:py-20">
         <div className="reveal max-w-sm">
           <Logo className="h-7 w-auto text-kalk" />
-          <p className="mt-5 text-mist">{t.footer.about}</p>
+          <p className="t-display mt-6 text-[1.75rem] leading-none">{t.footer.tagline}</p>
+          <p className="mt-3 text-mist">{t.footer.about}</p>
         </div>
         <div className="reveal">
           <h2 className="t-label text-mist">{t.footer.pages}</h2>
           <ul className="mt-4 grid gap-1">
             {PAGES.map((p) => (
               <li key={p}>
-                <Link href={href(locale, p)} className="inline-flex min-h-10 items-center text-kalk/90 transition-colors hover:text-licht">
+                <Link href={href(locale, p)} className="inline-flex min-h-10 items-center text-kalk/90 transition-colors hover:text-kalk hover:underline underline-offset-4">
                   {p === "home" ? t.nav.homeLink : t.nav[p]}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href={`${href(locale, "home")}#faq`} className="inline-flex min-h-10 items-center text-kalk/90 transition-colors hover:text-licht">
+              <Link href={`${href(locale, "home")}#faq`} className="inline-flex min-h-10 items-center text-kalk/90 transition-colors hover:text-kalk hover:underline underline-offset-4">
                 {t.nav.faq}
               </Link>
             </li>
@@ -35,12 +36,12 @@ export function Footer({ locale, t }: { locale: Locale; t: Dict }) {
           <h2 className="t-label text-mist">{t.footer.contact}</h2>
           <ul className="mt-4 grid gap-1">
             <li>
-              <a href={`tel:${t.footer.phoneHref}`} className="inline-flex min-h-10 items-center font-semibold text-kalk hover:text-licht">
+              <a href={`tel:${t.footer.phoneHref}`} className="inline-flex min-h-10 items-center font-semibold text-kalk hover:text-kalk hover:underline underline-offset-4">
                 {t.footer.phone}
               </a>
             </li>
             <li>
-              <a href={`mailto:${t.footer.email}`} className="inline-flex min-h-10 items-center text-kalk/90 hover:text-licht">
+              <a href={`mailto:${t.footer.email}`} className="inline-flex min-h-10 items-center text-kalk/90 hover:text-kalk hover:underline underline-offset-4">
                 {t.footer.email}
               </a>
             </li>

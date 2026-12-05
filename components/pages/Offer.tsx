@@ -61,9 +61,9 @@ function NextSteps({ t }: { t: ReturnType<typeof getDict> }) {
           ))}
         </ol>
       </div>
-      <div className="rounded-2xl border border-kade p-5">
+      <div className="rounded-[1.25rem] border border-kade p-5">
         <h2 className="t-label text-mist">{p.callTitle}</h2>
-        <a href={`tel:${t.footer.phoneHref}`} className="t-display mt-2 block text-3xl hover:text-licht">
+        <a href={`tel:${t.footer.phoneHref}`} className="t-display mt-2 block text-3xl underline-offset-4 hover:underline">
           {t.footer.phone}
         </a>
         <p className="mt-1 text-sm text-mist">{t.footer.hours}</p>

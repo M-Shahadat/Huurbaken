@@ -12,7 +12,8 @@ Both fonts are free under the SIL Open Font License. The licence texts are in `l
 
 | File | Size | What's in it |
 |---|---|---|
-| `archivo-variable-latin.woff2` | 36 KB | Weight 600–800, width 75–100% |
+| `archivo-variable-latin.woff2` | 36 KB | Weight 600–800, width 75–100%. Full Latin, for any web use |
+| `archivo-caps.woff2` | 25 KB | Weight 700–800, width 75–100%. Capitals, digits and punctuation only. **Used by the website** (all Archivo text there is uppercase) |
 | `instrument-sans-variable-latin.woff2` | 28 KB | Weight 400–600 |
 | `license/Archivo-License.txt` | | Licence for Archivo |
 | `license/InstrumentSans-License.txt` | | Licence for Instrument Sans |
@@ -25,16 +26,18 @@ How they were optimised, starting from the Google Fonts originals (Archivo 659 K
 
 One variable file per font covers every weight we use, so the site loads two font files in total.
 
+The website also defines fallback fonts (Arial Narrow, Arial, Roboto, DejaVu) scaled with `size-adjust` to Archivo's condensed width. Headlines then wrap the same way before and after Archivo loads, so nothing shifts on screen. See `app/fonts.ts` and `app/globals.css` in the site.
+
 ## Using them in Next.js
 
-Copy both `.woff2` files into `app/fonts/` and load them with `next/font/local`:
+Copy `archivo-caps.woff2` and `instrument-sans-variable-latin.woff2` into `app/fonts/` and load them with `next/font/local`:
 
 ```ts
 import localFont from "next/font/local";
 
 export const archivo = localFont({
-  src: "./fonts/archivo-variable-latin.woff2",
-  weight: "600 800",
+  src: "./fonts/archivo-caps.woff2",
+  weight: "700 800",
   variable: "--font-display",
   display: "swap",
   declarations: [{ prop: "font-stretch", value: "75% 100%" }],

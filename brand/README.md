@@ -41,7 +41,8 @@
 | Bakenlicht hover | `#FFA061` | CTA hover |
 | Bakenlicht pressed | `#E9732A` | CTA active |
 | **Kalk** (lime-wash) | `#F5F1E8` | Paper / light sections; text on dark |
-| **Zand** (sand) | `#E9E2D3` | Cards on light |
+| **Zand** (sand) | `#E9E2D3` | Borders and soft fills on Kalk |
+| **Wit** (white) | `#FFFFFF` | Cards and panels on Kalk |
 | **Baksteen** (brick) | `#A8431A` | Accent text and links on light |
 | **Mist** | `#A9B8C6` | Secondary text on dark |
 | **Steen** (stone) | `#5B6B7A` | Secondary text on light |
@@ -50,11 +51,11 @@
 
 Contrast: Kalk on Nacht 16.3:1 · Nacht on Bakenlicht 7.9:1 · Mist on Nacht 9.1:1 · Steen on Kalk 4.9:1. All pairs used for text pass WCAG AA.
 
-**Rule:** use orange only for the main button and the bar in the logo.
+**Rule:** orange is the signal colour. Use it for the main button, the bar in the logo, the answer in a headline ("We don't.") and small markers: the square, checkmarks, step numbers, icons. Never for large areas, body text or hover effects.
 
 ## Fonts (`/fonts`)
 
-The two font files are in `fonts/` (64 KB together), optimised for the website. Licences are in `fonts/license/`. Details in `fonts/FONTS.md`.
+The font files are in `fonts/`, optimised for the web. The website uses `archivo-caps.woff2` (capitals only, 25 KB) and `instrument-sans-variable-latin.woff2` (28 KB). Licences are in `fonts/license/`. Details in `fonts/FONTS.md`.
 
 - **Display:** Archivo, width 75%, weight 800, uppercase.
 - **Labels:** Archivo, width 100%, weight 700, uppercase, +0.08em tracking.

@@ -64,7 +64,7 @@ export function Header({ locale, page, t }: { locale: Locale; page: PageKey; t: 
         {t.nav.skip}
       </a>
       <div className="wrap">
-        <div className="hdr-bar flex h-16 items-center justify-between gap-4 rounded-2xl border border-kade/80 bg-nacht/80 pl-4 pr-2 backdrop-blur-md sm:pl-5 lg:h-[4.5rem]">
+        <div className="hdr-bar flex h-16 items-center justify-between gap-4 rounded-[1.25rem] border border-kade/80 bg-nacht/80 pl-4 pr-2 backdrop-blur-md sm:pl-5 lg:h-[4.5rem]">
           <Link href={href(locale, "home")} aria-label={t.nav.home} className="shrink-0 text-kalk">
             <Logo className="h-[1.375rem] w-auto sm:h-6" />
           </Link>
@@ -105,7 +105,7 @@ export function Header({ locale, page, t }: { locale: Locale; page: PageKey; t: 
                   <path className="hidden group-open:block" d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.8" />
                 </svg>
               </summary>
-              <div className="menu-panel absolute right-0 top-[calc(100%+0.75rem)] w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-kade bg-getij p-3 shadow-2xl shadow-black/40">
+              <div className="menu-panel absolute right-0 top-[calc(100%+0.75rem)] w-[min(20rem,calc(100vw-2rem))] rounded-[1.25rem] border border-kade bg-getij p-3 shadow-2xl shadow-black/40">
                 <ul className="grid">
                   {items.map((it) => (
                     <li key={it.key}>

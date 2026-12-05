@@ -51,7 +51,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
           <ul className="stagger mt-14 grid gap-5 md:grid-cols-3">
             {p.values.items.map((v) => (
               <li key={v.title} className="reveal lift rounded-[1.25rem] border border-kade bg-getij p-7 hover:border-mist/40 sm:p-8">
-                <span aria-hidden="true" className="block h-2 w-10 bg-licht" />
+                <span aria-hidden="true" className="block h-2 w-10 bg-kade" />
                 <h3 className="t-display t-m mt-6">{v.title}</h3>
                 <p className="mt-3 text-mist">{v.body}</p>
               </li>
@@ -70,7 +70,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
               <li key={m.name} className="reveal lift overflow-hidden rounded-[1.25rem] bg-white ring-1 ring-nacht/10">
                 <div className="relative grid aspect-[4/3] place-items-center bg-nacht">
                   <span className="t-display text-[clamp(2.5rem,5vw,3.5rem)] text-kalk">{m.initials}</span>
-                  <span aria-hidden="true" className="absolute bottom-0 left-1/2 h-2 w-12 -translate-x-1/2 bg-licht" />
+                  <span aria-hidden="true" className="absolute bottom-0 left-1/2 h-2 w-12 -translate-x-1/2 bg-kade" />
                 </div>
                 <div className="p-5">
                   <p className="font-semibold">{m.name}</p>

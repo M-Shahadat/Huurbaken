@@ -99,6 +99,7 @@ export const en = {
   },
 
   footer: {
+    tagline: "Sell it rented. No detours.",
     about: "We buy rented homes and buildings in the Netherlands, with the tenants in place.",
     pages: "Pages",
     contact: "Contact",

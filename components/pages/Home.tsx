@@ -70,10 +70,10 @@ export function HomePage({ locale }: { locale: Locale }) {
 
           {/* Comparison: tablet and desktop */}
           <div className="reveal-pop relative mt-20 hidden md:block lg:mt-24">
-            <div aria-hidden="true" className="absolute inset-y-0 left-0 right-[40%] rounded-l-[1.5rem] bg-white ring-1 ring-nacht/10" />
+            <div aria-hidden="true" className="absolute inset-y-0 left-0 right-[40%] rounded-l-[1.25rem] bg-white ring-1 ring-nacht/10" />
             <div
               aria-hidden="true"
-              className="absolute -inset-y-6 right-0 w-[40%] rounded-[1.75rem] bg-nacht shadow-[0_40px_80px_-40px_rgba(10,21,32,0.7)]"
+              className="absolute -inset-y-6 right-0 w-[40%] rounded-[1.25rem] bg-nacht shadow-[0_40px_80px_-40px_rgba(10,21,32,0.7)]"
             />
             <table className="relative w-full table-fixed border-collapse text-left">
               <colgroup>
@@ -122,7 +122,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           {/* Comparison: phone, one card per row */}
           <ul className="stagger mt-14 grid gap-4 md:hidden">
             {h.law.rows.map(([label, usual, us]) => (
-              <li key={label} className="reveal overflow-hidden rounded-2xl bg-white ring-1 ring-nacht/10">
+              <li key={label} className="reveal overflow-hidden rounded-[1.25rem] bg-white ring-1 ring-nacht/10">
                 <p className="t-display px-5 pt-5 text-xl">{label}</p>
                 <p className="flex gap-3 px-5 pb-5 pt-3 text-steen">
                   <Cross className="mt-1 shrink-0 text-steen/70" />
@@ -207,7 +207,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {t.buy.types.slice(0, 6).map((ty, i) => (
               <li
                 key={ty.key}
-                className={`reveal-pop lift overflow-hidden rounded-2xl bg-nacht text-kalk ${i > 3 ? "hidden sm:block" : ""}`}
+                className={`reveal-pop lift overflow-hidden rounded-[1.25rem] bg-nacht text-kalk ${i > 3 ? "hidden sm:block" : ""}`}
               >
                 <TypeArt type={ty.key} className="block h-auto w-full px-3 pt-5" />
                 <p className="px-4 pb-4 pt-3 text-[0.9375rem] font-semibold leading-snug">{ty.title}</p>
@@ -227,7 +227,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {h.quotes.items.map((q) => (
               <li key={q.name} className="reveal">
                 <figure className="lift flex h-full flex-col rounded-[1.25rem] border border-kade bg-getij p-7 hover:border-mist/40 sm:p-8">
-                  <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true" className="text-licht">
+                  <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true" className="text-kade">
                     <path d="M0 26V14L6 0h6L8 12h6v14zm20 0V14L26 0h6l-4 12h6v14z" fill="currentColor" />
                   </svg>
                   <blockquote className="mt-6 flex-1 text-lg leading-relaxed">{q.quote}</blockquote>

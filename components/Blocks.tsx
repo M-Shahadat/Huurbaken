@@ -57,7 +57,7 @@ export function TrustList({ items, className = "" }: { items: string[]; classNam
       <ul className="grid grid-cols-1 justify-start gap-x-6 gap-y-4 @xs:grid-cols-[auto_auto] @4xl:grid-cols-4">
         {items.map((s, i) => (
           <li key={s} className="flex items-center gap-2.5">
-            <span className="grid size-9 shrink-0 place-items-center rounded-[0.625rem] bg-getij ring-1 ring-kade">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-getij ring-1 ring-kade">
               <svg
                 width="20"
                 height="20"
@@ -88,7 +88,7 @@ export function Faq({ title, items, light = false }: { title: string; items: { q
       <div className={`stagger border-t ${light ? "border-nacht/15" : "border-kade"}`}>
         {items.map((it) => (
           <details key={it.q} className={`reveal faq group border-b ${light ? "border-nacht/15" : "border-kade"}`}>
-            <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-6 py-4 text-lg font-semibold transition-colors hover:text-licht focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-licht">
+            <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-6 py-4 text-lg font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-licht">
               <span>{it.q}</span>
               <span
                 aria-hidden="true"
