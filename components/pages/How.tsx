@@ -51,9 +51,9 @@ export function HowPage({ locale }: { locale: Locale }) {
           <div className="reveal-right rounded-[1.25rem] bg-chalk p-7 text-night sm:p-10">
             <h2 className="t-display text-[clamp(2rem,3.6vw,3.25rem)]">{p.tenants.title}</h2>
             <p className="t-lede mt-6 text-stone">{p.tenants.body}</p>
-            <ul className="stagger mt-8 grid grid-cols-2 gap-3">
+            <ul className="stagger mt-8 border-t border-night/15">
               {p.tenants.points.map((pt) => (
-                <li key={pt} className="reveal-pop flex items-center gap-3 rounded-xl bg-white px-4 py-4 font-semibold ring-1 ring-night/10">
+                <li key={pt} className="reveal flex items-center gap-3 border-b border-night/15 py-3.5 text-lg font-semibold">
                   <Beacon />
                   {pt}
                 </li>
